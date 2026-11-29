@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#7b1735">
+<title>Mi calendario de Adviento 🎄</title>
+<style>
+:root{--wine:#7b1735;--red:#a52d4d;--cream:#fff8ee;--gold:#e6b85c;--green:#315b48}
+*{box-sizing:border-box}
+body{margin:0;font-family:Georgia,'Times New Roman',serif;color:#462b2b;background:radial-gradient(circle at top,#fff4dc 0,#f9e8dc 48%,#f1d6d1 100%);min-height:100vh}
+header{text-align:center;padding:42px 18px 26px;background:linear-gradient(135deg,#68152e,#9c2e4d);color:#fff8ee}
+header .eyebrow{letter-spacing:4px;text-transform:uppercase;font:12px Arial,sans-serif;color:#f2d99c}
+h1{font-size:clamp(2.2rem,7vw,4.5rem);margin:12px 0 8px;font-weight:normal}
+header p{font:16px Arial,sans-serif;margin:0 auto;max-width:560px;line-height:1.6;color:#ffe9dc}
+main{max-width:1050px;margin:0 auto;padding:30px 18px 60px}
+.intro{text-align:center;margin:0 auto 26px;max-width:650px;line-height:1.6}
+.progress-wrap{max-width:480px;margin:0 auto 28px}
+.progress-label{display:flex;justify-content:space-between;font:13px Arial,sans-serif;margin-bottom:8px;color:#70434a}
+.progress{height:9px;background:#ead1c8;border-radius:20px;overflow:hidden}
+.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#b23c57,#e5b85e);transition:width .3s}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+.door{min-height:145px;border:1px solid #e7cba7;border-radius:15px;background:linear-gradient(145deg,#fffdf6,#f5e4ce);color:var(--wine);box-shadow:0 5px 14px #6c26301a;cursor:pointer;position:relative;padding:14px 8px;transition:transform .18s,box-shadow .18s;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.door:hover{transform:translateY(-4px);box-shadow:0 9px 20px #6c26302b}
+.door .number{font: bold 34px Arial,sans-serif}
+.door .symbol{font-size:24px;margin:5px 0}
+.door .hint{font:11px Arial,sans-serif;letter-spacing:1px;text-transform:uppercase}
+.door.opened{background:linear-gradient(145deg,#e4eee2,#c9ddce);border-color:#9ab49e}
+.door:disabled{cursor:not-allowed;opacity:.72;filter:saturate(.7)}
+.note{text-align:center;font:13px Arial,sans-serif;color:#815c5c;margin-top:22px}
+footer{text-align:center;padding:22px;font:12px Arial,sans-serif;color:#815c5c}
+.modal{position:fixed;inset:0;background:#2b101bd9;display:none;align-items:center;justify-content:center;padding:20px;z-index:5}
+.modal.show{display:flex}
+.card{background:var(--cream);border:2px solid var(--gold);border-radius:20px;max-width:440px;width:100%;padding:30px 25px;text-align:center;box-shadow:0 20px 60px #0005;position:relative}
+.card .day{font:12px Arial,sans-serif;letter-spacing:3px;text-transform:uppercase;color:#98704b}
+.card .big{font-size:42px;margin:12px}
+.card h2{font-weight:normal;color:var(--wine);font-size:27px;margin:8px}
+.card p{font:16px/1.65 Arial,sans-serif;color:#563b3b}
+.close{margin-top:12px;background:var(--wine);color:white;border:0;border-radius:30px;padding:12px 25px;font-size:14px;cursor:pointer}
+@media(max-width:650px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.door{min-height:118px}.door .number{font-size:29px}}
+@media(max-width:390px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header>
+  <div class="eyebrow">Una sorpresa cada día</div>
+  <h1>✨ Calendario de Adviento 🎄</h1>
+  <p>24 días para llenar diciembre de alegría, detalles y momentos bonitos.</p>
+</header>
+<main>
+  <p class="intro">Abre una ventanita cada día y descubre una frase, un pequeño regalo o una actividad especial. ¡La magia está en disfrutar cada sorpresa!</p>
+  <div class="progress-wrap">
+    <div class="progress-label"><span>Ventanas descubiertas</span><strong id="count">0 de 24</strong></div>
+    <div class="progress"><span id="bar"></span></div>
+  </div>
+  <section class="grid" id="calendar" aria-label="Calendario de Adviento"></section>
+  <p class="note">Las ventanas se desbloquean según el día de diciembre. Puedes volver a abrir las que ya descubriste.</p>
+</main>
+<footer>Hecho con cariño y espíritu navideño ❤️</footer>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="card">
+    <div class="day" id="modalDay"></div>
+    <div class="big" id="modalEmoji">🎁</div>
+    <h2 id="modalTitle">Tu sorpresa</h2>
+    <p id="modalText"></p>
+    <button class="close" id="close">¡Qué bonito! ❤️</button>
+  </div>
+</div>
+<script>
+const surprises = [
+ ["💌","Una frase para hoy","Que nunca te falten motivos para sonreír y personas con quienes compartir tu alegría."],
+ ["🎨","Actividad creativa","Dibuja un árbol de Navidad y decóralo con tres cosas que agradeces este año."],
+ ["🎁","Un regalo para ti","Hoy tu regalo es un recordatorio: eres una persona valiosa y mereces cosas bonitas."],
+ ["📸","Reto de recuerdos","Busca una foto de un momento feliz y recuerda qué hizo especial ese día."],
+ ["🍪","Momento dulce","Disfruta una merienda rica y tómate un ratito para descansar."],
+ ["⭐","Frase del día","Los pequeños detalles pueden convertirse en los recuerdos más grandes."],
+ ["🎶","Actividad musical","Escucha tu canción navideña favorita y canta como si estuvieras en un concierto."],
+ ["🤍","Reto de amabilidad","Dile algo bonito y sincero a alguien que quieras."],
+ ["📝","Lista especial","Escribe cinco cosas que te hicieron feliz durante este año."],
+ ["🎄","Actividad navideña","Haz una decoración sencilla con papel y colócala en un lugar especial."],
+ ["☕","Pausa acogedora","Regálate diez minutos de tranquilidad con tu bebida favorita."],
+ ["💬","Mensaje sorpresa","Envía un mensaje de agradecimiento a alguien que haya estado para ti."],
+ ["🌟","Frase del día","No hace falta que todo sea perfecto para que algo sea maravilloso."],
+ ["🎲","Juego rápido","Juega una ronda de adivinanzas o un juego de mesa con alguien de tu familia."],
+ ["🧡","Reto familiar","Pregúntale a alguien cuál es su recuerdo navideño favorito."],
+ ["✂️","Manualidad","Crea una pequeña tarjeta navideña para regalar."],
+ ["🌈","Día de alegría","Haz una actividad que disfrutes y que te ayude a recargar energías."],
+ ["📖","Un deseo","Escribe un deseo bonito para el año que viene."],
+ ["🍿","Noche de película","Elige una película navideña y disfruta una noche de cine en casa."],
+ ["🕯️","Momento de gratitud","Piensa en tres personas o experiencias por las que te sientes agradecida."],
+ ["🎀","Detalle especial","Prepara una sorpresa sencilla para alguien: una nota, un dibujo o una ayuda."],
+ ["💖","Frase del día","La Navidad se siente más bonita cuando compartimos cariño."],
+ ["🎅","Cuenta regresiva","Escribe qué es lo que más ilusión te hace de estas fechas."],
+ ["🎉","¡Feliz Nochebuena!","¡Llegaste al día 24! Que tu Navidad esté llena de paz, alegría y momentos inolvidables."]
+];
+const grid=document.getElementById('calendar'), modal=document.getElementById('modal');
+const opened=new Set(JSON.parse(localStorage.getItem('adviento-opened')||'[]'));
+function updateProgress(){document.getElementById('count').textContent=`${opened.size} de 24`;document.getElementById('bar').style.width=(opened.size/24*100)+'%';}
+function openDoor(day){
+ const today=new Date(); const unlocked=today.getMonth()===11?today.getDate():0;
+ if(day>unlocked){return;}
+ opened.add(day);localStorage.setItem('adviento-opened',JSON.stringify([...opened]));updateProgress();
+ const [emoji,title,message]=surprises[day-1];
+ document.getElementById('modalDay').textContent=`Día ${day} de diciembre`;
+ document.getElementById('modalEmoji').textContent=emoji;
+ document.getElementById('modalTitle').textContent=title;
+ document.getElementById('modalText').textContent=message;
+ modal.classList.add('show');
+ const btn=grid.querySelector(`[data-day="${day}"]`);if(btn)btn.classList.add('opened');
+}
+for(let day=1;day<=24;day++){
+ const btn=document.createElement('button');btn.className='door';btn.type='button';btn.dataset.day=day;
+ const isUnlocked=new Date().getMonth()===11&&new Date().getDate()>=day;
+ btn.disabled=!isUnlocked;
+ btn.innerHTML=`<span class="number">${String(day).padStart(2,'0')}</span><span class="symbol">${opened.has(day)?'💝':(isUnlocked?'🎁':'❄️')}</span><span class="hint">${opened.has(day)?'Descubierto':(isUnlocked?'Abrir sorpresa':'Próximamente')}</span>`;
+ if(opened.has(day))btn.classList.add('opened');
+ btn.addEventListener('click',()=>openDoor(day));grid.appendChild(btn);
+}
+updateProgress();
+document.getElementById('close').addEventListener('click',()=>modal.classList.remove('show'));
+modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('show')});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')modal.classList.remove('show')});
+</script>
+</body>
+</html>
