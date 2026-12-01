@@ -3,22 +3,20 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Para mi Ryan 💗</title>
 <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@600;700;800&family=Quicksand:wght@600;700&display=swap" rel="stylesheet">
 <style>
 :root{--wine:#541027;--pink:#f3b9ca;--gold:#e9c77e;--cream:#fff7ef}
 *{box-sizing:border-box}
-body{margin:0;background:radial-gradient(circle,#843052,#39091e 75%);color:var(--cream);font-family:Quicksand,sans-serif;min-height:100vh;overflow-x:hidden}
+body{margin:0;background:radial-gradient(circle,#843052,#39091e 75%);color:var(--cream);font-family:Quicksand,sans-serif;min-height:100vh}
 button{font:inherit;cursor:pointer}
 .script{font-family:'Great Vibes',cursive}
-.display{font-family:'Playfair Display',serif}
 #snow{position:fixed;inset:0;pointer-events:none;z-index:20;overflow:hidden}
 .snow{position:absolute;top:-20px;color:white;animation:fall linear forwards}
 @keyframes fall{to{transform:translateY(110vh) rotate(360deg);opacity:0}}
 @keyframes glow{50%{text-shadow:0 0 30px #ffc4d9,0 0 55px #ffd36c}}
 @keyframes float{50%{transform:translateY(-9px)}}
-@keyframes flame{50%{transform:scale(.8);opacity:.7}}
 #cover{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:radial-gradient(circle,#9d4569,#39091e 75%)}
 .coverbox{width:min(760px,100%);text-align:center;padding:25px;border:1px solid var(--gold);border-radius:30px;background:#ffffff0c;box-shadow:0 15px 60px #16030d}
 #cover h1{font:clamp(65px,13vw,115px) 'Great Vibes',cursive;color:#ffe0eb;margin:15px 0;animation:glow 3s infinite}
@@ -74,17 +72,24 @@ textarea{min-height:85px}
 #puzzle{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;max-width:390px;margin:15px auto}
 .piece{aspect-ratio:1;border:2px solid white;background-size:300% 300%;border-radius:5px}
 .piece.selected{outline:4px solid #e9c77e}
-#scratch{position:relative;max-width:600px;margin:auto;touch-action:none}
+#scratch{position:relative;max-width:600px;margin:auto}
 #scratch img{width:100%;height:350px;object-fit:cover}
 #fogCanvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
 .candle{font-size:85px;display:block;animation:float 2s infinite}
-.flame{font-size:42px;display:block;animation:flame .7s infinite}
+.hidden{display:none}
 footer{text-align:center;padding:25px;font:30px 'Great Vibes',cursive}
+#notice{display:none;position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:50;width:min(92%,420px);padding:17px;border:1px solid var(--gold);border-radius:18px;background:#57152f;color:white;text-align:center;box-shadow:0 8px 35px #0008}
+#notice button{margin-top:9px}
 @media(max-width:650px){.grid{grid-template-columns:repeat(3,1fr);gap:9px}.door{min-height:105px}.memorygrid{grid-template-columns:repeat(2,1fr)}.memorygrid img{height:120px}}
 </style>
 </head>
 <body>
 <div id="snow"></div>
+<div id="notice">
+ <b>🎁 ¡Tienes una puertita nueva!</b>
+ <p id="noticeText">Hay una sorpresa esperándote. 💗</p>
+ <button class="action" onclick="document.getElementById('notice').style.display='none'">¡Qué emoción!</button>
+</div>
 
 <div id="cover">
  <div class="coverbox">
@@ -103,6 +108,8 @@ footer{text-align:center;padding:25px;font:30px 'Great Vibes',cursive}
    <div class="units" id="units"></div>
   </div>
   <button class="mainbtn" onclick="enterCalendar()">Abrir nuestro calendario 💌</button>
+  <button class="mainbtn" onclick="activateNotifications()">🔔 Activar avisos</button>
+  <button class="mainbtn" id="previewButton" style="display:none" onclick="enterPreview()">👀 Revisar las 25 sorpresas</button>
   <p>Hecho con mucho amor para mi mofiaaa ♡</p>
  </div>
 </div>
@@ -113,6 +120,7 @@ footer{text-align:center;padding:25px;font:30px 'Great Vibes',cursive}
   <h1>Nuestro calendario de Adviento</h1>
   <p>Una sorpresa por cada día, 25 pedacitos de nuestra historia.</p>
   <div class="date">Diciembre de 2026</div>
+  <p id="previewLabel" style="display:none;color:#ffe0a4">👀 MODO DE REVISIÓN ACTIVADO</p>
  </header>
  <div class="counter"><span id="count">0</span> de 25 sorpresas descubiertas</div>
  <div class="progress"><i id="bar"></i></div>
@@ -123,11 +131,11 @@ footer{text-align:center;padding:25px;font:30px 'Great Vibes',cursive}
 <div id="modal"><div class="panel"><div id="content"></div><button class="close" onclick="closeModal()">Volver al calendario ❤️</button></div></div>
 
 <script>
-const opened=new Set(JSON.parse(localStorage.getItem("ryan-opened")||"[]"));
-const START=new Date(2025,8,7);
 const YEAR=2026;
-const today=new Date();
-const todayDate=new Date(today.getFullYear(),today.getMonth(),today.getDate());
+const PREVIEW=new URLSearchParams(location.search).get("modo")==="revision";
+const START=new Date(2025,8,7);
+const opened=new Set(JSON.parse(localStorage.getItem("ryan-opened")||"[]"));
+window.previewMode=PREVIEW;
 
 const stories={
 1:["Así comenzó todo",`Quién iba a imaginar que una tarde cualquiera, entre un juego de béisbol y uno de voleibol, comenzaría una historia tan bonita.
@@ -227,6 +235,12 @@ function enterCalendar(){
  document.getElementById("calendarPage").style.display="block";
  window.scrollTo(0,0);
 }
+function enterPreview(){
+ window.previewMode=true;
+ document.getElementById("previewLabel").style.display="block";
+ enterCalendar();
+ renderDoors();
+}
 function update(){
  document.getElementById("count").textContent=opened.size;
  document.getElementById("bar").style.width=opened.size/25*100+"%";
@@ -240,14 +254,15 @@ function mark(day){
  opened.add(day);
  localStorage.setItem("ryan-opened",JSON.stringify([...opened]));
  update();
+ renderDoors();
 }
 function textDay(d){
  const [title,body]=stories[d];
  modal(`<h2>Día ${d}: ${title}</h2><div class="letter"><p>${body}</p></div>${d===1?'<img src="nosotros.jpg" alt="Nosotros">':d===2?'<img src="el-pequeno.webp" alt="Ryan pequeño">':''}`);
 }
 function openDay(d){
- const allowed=todayDate.getFullYear()===YEAR&&todayDate.getMonth()===11&&todayDate.getDate()>=d;
- if(!allowed){modal(`<h2>¡Todavía no! 🎁</h2><p>Esta sorpresa se abrirá el ${d} de diciembre de 2026. ¡Ten paciencia, mi mofiaaa! 💗</p>`);return}
+ const allowed=window.previewMode||(todayDate.getFullYear()===YEAR&&todayDate.getMonth()===11&&todayDate.getDate()>=d);
+ if(!allowed){modal(`<h2>¡Todavía no! 🎁</h2><p>Esta sorpresa se abrirá el ${d} de diciembre de ${YEAR}. ¡Ten paciencia, mi mofiaaa! 💗</p>`);return}
  mark(d);
  if(stories[d])return textDay(d);
  const games={8:quiz,13:slider,14:smell,16:selfie,17:future,19:bucket,20:envelopes,21:puzzleStart,22:dreams,23:photos,25:finalStart};
@@ -290,7 +305,7 @@ function selfie(){
 function previewSelfie(e){
  const f=e.target.files[0];if(!f)return;
  const u=URL.createObjectURL(f);
- document.getElementById("preview").innerHTML=`<img src="${u}"><p>¡Selfie lista! 💗</p><a href="${u}" download="selfie-ryan.jpg">Guardar selfie</a><p>Para que ella también la vea, envíasela por otro medio.</p>`;
+ document.getElementById("preview").innerHTML=`<img src="${u}"><p>¡Selfie lista! 💗</p><a href="${u}" download="selfie-ryan.jpg">Guardar selfie</a>`;
 }
 function future(){
  const qs=["¿Qué te gustaría que nunca cambiara entre nosotros?","¿Qué crees que deberíamos mejorar como pareja?","¿Cómo imaginas nuestra relación dentro de cinco años?","¿Qué harías si algún día sentimos que perdemos nuestra conexión?","¿Qué promesa te gustaría que nos hiciéramos para el futuro?"];
@@ -362,7 +377,7 @@ function showReasons(){
  modal(`<h2>100 razones por las que te amo 💗</h2><img src="nosotros.jpg" alt="Nosotros"><div class="letter" style="max-height:55vh;overflow:auto">${reasons.map((r,i)=>`<p>${i+1}. 💗 ${r}</p>`).join("")}</div>`);
 }
 function dreams(){
- modal(`<h2>Los sueños que quiero verte cumplir ✨</h2><div id="dream" style="padding:25px;background:#fff;color:#67213c;border:8px solid #d7b28a;border-radius:12px;font-weight:bold;line-height:1.8;filter:blur(8px);transition:.5s">Quiero verte tener tu propia boutique de ropa, construir ese negocio con el que tanto sueñas y llegar a ser millonario. Quiero que algún día mires atrás y puedas decir: «Lo logré».</div><p>Pasa el dedo por la ventana para descubrir tu sueño.</p><button class="action" onclick="document.getElementById('dream').style.filter='none'">Descubrir todo</button><p>Nunca dejes de soñar en grande, Ryan. 💗</p>`);
+ modal(`<h2>Los sueños que quiero verte cumplir ✨</h2><div id="dream" style="padding:25px;background:#fff;color:#67213c;border:8px solid #d7b28a;border-radius:12px;font-weight:bold;line-height:1.8;filter:blur(8px);transition:.5s">Quiero verte tener tu propia boutique de ropa, construir ese negocio con el que tanto sueñas y llegar a ser millonario. Quiero que algún día mires atrás y puedas decir: «Lo logré».</div><p>Pasa el dedo por la ventana para descubrir tu sueño.</p><button class="action" onclick="document.getElementById('dream').style.filter='none'">Descubrir todo</button>`);
  const el=document.getElementById("dream");
  el.addEventListener("pointermove",()=>el.style.filter="none",{once:true});
  el.addEventListener("touchstart",()=>el.style.filter="none",{once:true});
@@ -375,7 +390,7 @@ function choosePhoto(n){
  document.getElementById("photoResult").innerHTML="¡Elegiste la foto "+n+"! 💗<br>Esta es tu favorita… pero para mí, las tres tienen algo especial porque en todas estás tú. 🥹";
 }
 function finalStart(){
- modal(`<h2>Una última sorpresa…</h2><p>Antes de continuar, cierra los ojos unos segundos y piensa en nosotros. 💗</p><span class="candle">🕯️</span><span class="flame">🔥</span><p>Cuando estés listo, enciende nuestra lucecita.</p><button class="action" onclick="lightCandle()">Encender la vela ✨</button>`);
+ modal(`<h2>Una última sorpresa…</h2><p>Antes de continuar, cierra los ojos unos segundos y piensa en nosotros. 💗</p><span class="candle">🕯️</span><p>Cuando estés listo, enciende nuestra lucecita.</p><button class="action" onclick="lightCandle()">Encender la vela ✨</button>`);
 }
 function lightCandle(){
  modal(`<h2>Ahora limpia la ventana con tu dedo…</h2><p>Descubre nuestros recuerdos. ❤️</p><div id="scratch"><div class="memorygrid">${[1,2,3,4,5,6].map(n=>`<img src="recuerdo-25-${n}.jpg" onerror="this.src='nosotros.jpg'" alt="Recuerdo">`).join("")}</div><canvas id="fogCanvas"></canvas></div><button class="action" onclick="revealAll()">Descubrir todo</button>`);
@@ -392,7 +407,7 @@ function lightCandle(){
  }
  canvas.addEventListener("pointerdown",e=>{drawing=true;erase(e)});
  canvas.addEventListener("pointermove",e=>{if(drawing)erase(e)});
- window.addEventListener("pointerup",()=>drawing=false,{once:false});
+ window.addEventListener("pointerup",()=>drawing=false);
 }
 function revealAll(){
  modal(`<h2>Nuestra segunda Navidad juntos</h2><div class="memorygrid">${[1,2,3,4,5,6].map(n=>`<img src="recuerdo-25-${n}.jpg" onerror="this.src='nosotros.jpg'" alt="Recuerdo">`).join("")}</div><p>Un año más de recuerdos y momentos que guardo con cariño. 💗</p><button class="action" onclick="finalLetter()">Leer mi carta final 💌</button>`);
@@ -423,19 +438,90 @@ function updateTimer(){
  let minutes=Math.floor(sec/60),seconds=sec%60;
  document.getElementById("units").innerHTML=[[days,"DÍAS"],[hours,"HORAS"],[minutes,"MINUTOS"],[seconds,"SEGUNDOS"]].map(x=>`<div class="unit"><strong>${String(x[0]).padStart(2,"0")}</strong><small>${x[1]}</small></div>`).join("");
 }
+function renderDoors(){
+ const grid=document.getElementById("grid");
+ grid.innerHTML="";
+ for(let d=1;d<=25;d++){
+  const date=new Date(YEAR,11,d);
+  const available=todayDate>=date||window.previewMode;
+  const b=document.createElement("button");
+  b.className="door";
+  b.disabled=!available;
+  b.innerHTML=`<b>${d}</b><span>${d===25?"🕯️":opened.has(d)?"💗":available?"🎁":"🔒"}</span><small>${opened.has(d)?"Abierto":available?"Abrir sorpresa":"Se abre el "+d+" de diciembre"}</small>`;
+  b.onclick=()=>openDay(d);
+  grid.appendChild(b);
+ }
+}
+async function activateNotifications(){
+ if(!("Notification" in window)){
+  alert("Tu navegador no permite notificaciones.");
+  return;
+ }
+ try{
+  const permission=await Notification.requestPermission();
+  if(permission==="granted"){
+   localStorage.setItem("ryan-notifications","yes");
+   alert("¡Avisos activados! 🎄");
+   checkDailyNotification();
+  }else{
+   alert("No se activaron los avisos. Puedes permitirlos desde los ajustes del navegador.");
+  }
+ }catch(e){alert("No se pudieron activar los avisos en este navegador.");}
+}
+function checkDailyNotification(){
+ if(!("Notification" in window)||Notification.permission!=="granted")return;
+ if(window.previewMode)return;
+ const now=new Date();
+ if(now.getFullYear()!==YEAR||now.getMonth()!==11)return;
+ const day=now.getDate();
+ if(day<1||day>25)return;
+ const key="ryan-notified-"+YEAR+"-"+day;
+ if(localStorage.getItem(key))return;
+ if("serviceWorker" in navigator){
+  navigator.serviceWorker.ready.then(reg=>{
+   if(reg.showNotification){
+    reg.showNotification("🎁 ¡Tienes una puertita nueva!",{
+     body:"Ryan, tu sorpresa del día "+day+" ya está disponible. ¡Entra a descubrirla! 💗",
+     icon:"nosotros.jpg"
+    });
+   }else{
+    new Notification("🎁 ¡Tienes una puertita nueva!",{body:"Ryan, tu sorpresa del día "+day+" ya está disponible. 💗"});
+   }
+  }).catch(()=>new Notification("🎁 ¡Tienes una puertita nueva!",{body:"Ryan, tu sorpresa del día "+day+" ya está disponible. 💗"}));
+  localStorage.setItem(key,"yes");
+ }else{
+  new Notification("🎁 ¡Tienes una puertita nueva!",{body:"Ryan, tu sorpresa del día "+day+" ya está disponible. 💗"});
+  localStorage.setItem(key,"yes");
+ }
+}
+function showPageNotice(){
+ if(window.previewMode)return;
+ const now=new Date();
+ if(now.getFullYear()!==YEAR||now.getMonth()!==11||now.getDate()<1||now.getDate()>25)return;
+ const day=now.getDate();
+ const key="ryan-page-notice-"+YEAR+"-"+day;
+ if(!sessionStorage.getItem(key)){
+  document.getElementById("noticeText").textContent="Ryan, la puertita del día "+day+" ya está disponible. ¡Entra a descubrir tu sorpresa! 💗";
+  document.getElementById("notice").style.display="block";
+  sessionStorage.setItem(key,"yes");
+ }
+}
 function snow(){
  const s=document.createElement("span");s.className="snow";s.textContent=["❄","✦","·"][Math.floor(Math.random()*3)];
  s.style.left=Math.random()*100+"vw";s.style.fontSize=(10+Math.random()*18)+"px";s.style.animationDuration=(6+Math.random()*7)+"s";
  document.getElementById("snow").appendChild(s);setTimeout(()=>s.remove(),14000);
 }
-for(let d=1;d<=25;d++){
- const b=document.createElement("button"),date=new Date(YEAR,11,d);
- const available=todayDate>=date;
- b.className="door";b.disabled=!available;
- b.innerHTML=`<b>${d}</b><span>${d===25?"🕯️":opened.has(d)?"💗":"🎁"}</span><small>${opened.has(d)?"Abierto":available?"Abrir sorpresa":"Se abre el "+d+" de diciembre"}</small>`;
- b.onclick=()=>openDay(d);document.getElementById("grid").appendChild(b);
+const todayDate=new Date();todayDate.setHours(0,0,0,0);
+renderDoors();
+if(PREVIEW){
+ document.getElementById("previewButton").style.display="inline-block";
+ document.getElementById("previewLabel").style.display="block";
 }
 update();updateTimer();setInterval(updateTimer,1000);setInterval(snow,450);
+showPageNotice();
+checkDailyNotification();
+setInterval(checkDailyNotification,60000);
 </script>
 </body>
 </html>
+
