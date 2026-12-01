@@ -279,6 +279,54 @@ h1 {
   </div>
 
   <button class="button" onclick="showCalendar()">
+   <div style="margin:30px auto; max-width:650px; text-align:center;">
+  <div style="display:flex; align-items:center; justify-content:center; gap:10px; flex-wrap:wrap;">
+
+    <img src="yo-pequena.webp"
+    style="width:105px;height:125px;object-fit:cover;border-radius:50%;animation:flotar 3s infinite ease-in-out;">
+
+    <img src="nosotros.jpg"
+    style="width:155px;height:155px;object-fit:cover;border:5px solid #d9ad62;border-radius:50%;">
+
+    <img src="el-pequeno.webp"
+    style="width:105px;height:125px;object-fit:cover;border-radius:50%;animation:flotar 3s infinite ease-in-out .5s;">
+
+  </div>
+
+  <h2 style="font-family:Pacifico,cursive;color:#f3c5d3;margin-top:25px;">
+    Desde que comenzó nuestra historia ❤️
+  </h2>
+
+  <div id="contador" style="color:#ffe5bd;font-size:17px;font-weight:bold;">
+    Calculando nuestro tiempo juntos...
+  </div>
+</div>
+
+<style>
+@keyframes flotar {
+  0%,100% { transform:translateY(0) rotate(-5deg); }
+  50% { transform:translateY(-13px) rotate(5deg); }
+}
+</style>
+
+<script>
+function actualizarContador() {
+  const inicio = new Date(2025, 8, 7, 0, 0, 0);
+  const ahora = new Date();
+  let diferencia = Math.max(0, ahora - inicio);
+
+  const dias = Math.floor(diferencia / 86400000);
+  const horas = Math.floor(diferencia / 3600000) % 24;
+  const minutos = Math.floor(diferencia / 60000) % 60;
+  const segundos = Math.floor(diferencia / 1000) % 60;
+
+  document.getElementById("contador").textContent =
+    dias + " días · " + horas + " horas · " +
+    minutos + " minutos · " + segundos + " segundos";
+}
+actualizarContador();
+setInterval(actualizarContador, 1000);
+</script>
     Abrir mi regalo 🎁
   </button>
   <p style="color:#eec9d5; font-size:13px; margin-top:25px;">
@@ -358,6 +406,36 @@ function goHome() {
 }
 
 function renderDays() {
+  const grid = document.getElementById("grid");
+  const notice = document.getElementById("notice");
+  grid.innerHTML = "";
+
+  const now = new Date();
+  const isDecember = now.getMonth() === 11;
+  const today = isDecember ? now.getDate() : 0;
+  const available = Math.min(today, 24);
+
+  if (!isDecember) {
+    notice.textContent = "🎄 Las sorpresas se abrirán del 1 al 24 de diciembre.";
+  } else if (today >= 24) {
+    notice.textContent = "🎁 ¡Ya puedes descubrir los 24 regalos!";
+  } else {
+    notice.textContent = "✨ Ya tienes " + available + " sorpresa(s) disponible(s). ¡Vuelve mañana!";
+  }
+
+  const ordenDias = [1, 7, 3, 12, 5, 20, 2, 15, 9, 4, 18, 6, 22, 10, 14, 8, 21, 11, 17, 13, 23, 16, 19, 24];
+
+  ordenDias.forEach(day => {
+    const index = day - 1;
+    const unlocked = isDecember && day <= available;
+    const button = document.createElement("button");
+    button.className = "day" + (unlocked ? " opened" : "");
+    button.disabled = !unlocked;
+    button.innerHTML = `<strong>${day}</strong><span>${unlocked ? "🎁 Abrir" : "🔒 Cerrado"}</span>`;
+    if (unlocked) button.onclick = () => openGift(index);
+    grid.appendChild(button);
+  });
+}
   const grid = document.getElementById("grid");
   const notice = document.getElementById("notice");
   grid.innerHTML = "";
