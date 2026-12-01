@@ -1,0 +1,169 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>24 días para ti ❤️</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;font-family:Georgia,serif;
+ color:#64202d;
+ background:linear-gradient(135deg,#f9e5e5,#fff5df,#dcebdd);
+}
+.pantalla{display:none;min-height:100vh;align-items:center;
+ justify-content:center;padding:20px}
+.activa{display:flex}
+.tarjeta{
+ width:min(900px,100%);text-align:center;padding:35px 22px;
+ background:#fffaf0;border:3px solid #dfb85e;
+ border-radius:25px;box-shadow:0 10px 35px #64202d22
+}
+h1{font-size:clamp(38px,8vw,65px);color:#a51f35;margin:15px 0}
+h2{font-size:35px;color:#a51f35}
+p{font-size:18px;line-height:1.6}
+.etiqueta{color:#174c3b;font: bold 12px Arial;letter-spacing:3px}
+.foto{
+ width:min(320px,90%);height:230px;margin:25px auto;
+ border:8px solid white;outline:2px solid #dfb85e;
+ border-radius:16px;overflow:hidden;background:#f5dfe2;
+ display:flex;align-items:center;justify-content:center
+}
+.foto img{width:100%;height:100%;object-fit:cover}
+.boton{
+ background:#a51f35;color:white;border:0;border-radius:30px;
+ padding:15px 25px;font-size:17px;cursor:pointer
+}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:25px}
+.dia{
+ background:linear-gradient(145deg,#fff,#f7e2e0);
+ border:1px solid #d9b66d;border-radius:15px;
+ min-height:100px;cursor:pointer;color:#64202d;
+ box-shadow:0 4px 0 #d9b66d
+}
+.numero{display:block;font:bold 30px Arial;color:#a51f35}
+.dia span:last-child{font-size:12px}
+.volver{margin-top:25px;background:transparent;color:#a51f35;
+ border:1px solid #a51f35;border-radius:20px;padding:10px 20px;cursor:pointer}
+.modal{display:none;position:fixed;inset:0;background:#000a;
+ align-items:center;justify-content:center;padding:18px}
+.modal.visible{display:flex}
+.mensaje{
+ background:#fffaf0;border:3px solid #dfb85e;border-radius:22px;
+ padding:30px;max-width:500px;width:100%;text-align:center
+}
+.mensaje h2{font-size:30px}
+.foto-mensaje{width:100%;max-height:230px;object-fit:cover;border-radius:12px}
+.cerrar{background:#174c3b;color:white;border:0;border-radius:20px;
+ padding:12px 25px;cursor:pointer}
+@media(max-width:550px){.grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:350px){.grid{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+
+<section id="portada" class="pantalla activa">
+ <div class="tarjeta">
+  <div class="etiqueta">UNA NAVIDAD HECHA PARA NOSOTROS</div>
+  <h1>24 días para ti ❤️</h1>
+  <p>Preparé algo muy especial para ti. Cada día encontrarás
+  una sorpresa, un recuerdo o un mensajito hecho con mucho cariño.</p>
+
+  <div class="foto">
+   <img src="nosotros.jpg" alt="Nuestra foto"
+   onerror="this.style.display='none';this.parentElement.innerHTML='📷<br>Aquí va nuestra foto'">
+  </div>
+
+  <button class="boton" onclick="entrar()">🎁 Abrir mi regalo</button>
+  <p>Con mucho cariño, para ti. ✨</p>
+ </div>
+</section>
+
+<section id="calendario" class="pantalla">
+ <div class="tarjeta">
+  <div class="etiqueta">DEL 1 AL 24 DE DICIEMBRE</div>
+  <h2>Nuestro calendario 🎄</h2>
+  <p>¡Abre cada regalito y descubre tu sorpresa!</p>
+  <div class="grid" id="dias"></div>
+  <button class="volver" onclick="volver()">← Volver a la portada</button>
+ </div>
+</section>
+
+<div class="modal" id="modal">
+ <div class="mensaje">
+  <div class="etiqueta" id="numero"></div>
+  <h2 id="titulo"></h2>
+  <img id="fotoDia" class="foto-mensaje" hidden alt="Foto especial">
+  <p id="texto"></p>
+  <button class="cerrar" onclick="cerrar()">Cerrar ❤️</button>
+ </div>
+</div>
+
+<script>
+// EDITA LOS MENSAJES AQUÍ.
+// Para poner una foto en un día, escribe su nombre en "foto".
+// Si no quieres foto, deja foto: "".
+
+const sorpresas = [
+{titulo:"Una razón para sonreír",texto:"Me encanta tenerte en mi vida. Gracias por hacer mis días más bonitos. ❤️",foto:""},
+{titulo:"Un recuerdo",texto:"Hoy quiero recordar uno de esos momentos contigo que siempre me sacan una sonrisa.",foto:""},
+{titulo:"Un abrazo pendiente",texto:"Te debo un abrazo enorme, de esos que dicen mucho sin tener que explicar nada. 🤗",foto:""},
+{titulo:"Tu sonrisa",texto:"Tu sonrisa es una de mis cosas favoritas. Nunca dejes de regalarla.",foto:""},
+{titulo:"Un deseo",texto:"Deseo que esta Navidad te traiga alegría, tranquilidad y muchas cosas bonitas.",foto:""},
+{titulo:"Gracias",texto:"Gracias por cada conversación, cada risa y cada momento que compartimos.",foto:""},
+{titulo:"Nuestra canción",texto:"Hoy toca escuchar una canción que me recuerde a nosotros. 🎶",foto:""},
+{titulo:"Un plan",texto:"Tenemos pendiente una tarde de películas, algo rico y muchas risas. 🍿",foto:""},
+{titulo:"Un cumplido",texto:"Admiro tu forma de ser y esas pequeñas cosas que te hacen único.",foto:""},
+{titulo:"Un momento feliz",texto:"Espero que hoy encuentres algo que te haga feliz. Yo ya tengo una razón: tú.",foto:""},
+{titulo:"Una promesa",texto:"Prometo seguir cuidando los pequeños detalles y valorar nuestros momentos.",foto:""},
+{titulo:"Mitad del camino",texto:"¡Ya llegamos al día 12! Te mando un montón de cariño. ❤️",foto:""},
+{titulo:"Un deseo secreto",texto:"Mi deseo de hoy es que sigamos creando recuerdos bonitos juntos.",foto:""},
+{titulo:"Día de película",texto:"Elige una película y la vemos juntos cuando podamos.",foto:""},
+{titulo:"Un gracias especial",texto:"Gracias por escucharme y compartir parte de tu tiempo conmigo.",foto:""},
+{titulo:"Un beso",texto:"Te mando un beso enorme y todo mi cariño. 💋",foto:""},
+{titulo:"Algo que me gusta",texto:"Me gusta poder ser yo misma contigo y compartir tantas risas.",foto:""},
+{titulo:"Una aventura",texto:"Ojalá nos esperen muchos lugares nuevos y experiencias bonitas.",foto:""},
+{titulo:"Cuenta conmigo",texto:"En los días buenos y en los difíciles, recuerda que puedes contar conmigo.",foto:""},
+{titulo:"Un deseo navideño",texto:"Que nunca te falten motivos para reír, sueños por cumplir y personas que te quieran.",foto:""},
+{titulo:"Nuestro momento",texto:"Quiero que sigamos sumando recuerdos bonitos juntos.",foto:""},
+{titulo:"Casi Navidad",texto:"¡Faltan dos días! Espero que estas sorpresas te hayan alegrado.",foto:""},
+{titulo:"Un regalo invisible",texto:"Hoy mi regalo es recordarte lo importante y especial que eres para mí.",foto:""},
+{titulo:"Feliz Navidad",texto:"¡Feliz Navidad! Gracias por formar parte de mi vida. Te quiero. 🎄❤️",foto:""}
+];
+
+const contenedor=document.getElementById("dias");
+
+sorpresas.forEach((s,i)=>{
+ const boton=document.createElement("button");
+ boton.className="dia";
+ boton.innerHTML=`<span class="numero">${i+1}</span><span>DICIEMBRE 🎁</span>`;
+ boton.onclick=()=>abrir(i);
+ contenedor.appendChild(boton);
+});
+
+function entrar(){
+ document.getElementById("portada").classList.remove("activa");
+ document.getElementById("calendario").classList.add("activa");
+}
+function volver(){
+ document.getElementById("calendario").classList.remove("activa");
+ document.getElementById("portada").classList.add("activa");
+}
+function abrir(i){
+ const s=sorpresas[i];
+ document.getElementById("numero").textContent="DÍA "+(i+1)+" DE DICIEMBRE";
+ document.getElementById("titulo").textContent=s.titulo;
+ document.getElementById("texto").textContent=s.texto;
+ const foto=document.getElementById("fotoDia");
+ if(s.foto){
+  foto.src=s.foto;foto.hidden=false;
+ }else{foto.hidden=true;foto.removeAttribute("src")}
+ document.getElementById("modal").classList.add("visible");
+}
+function cerrar(){
+ document.getElementById("modal").classList.remove("visible");
+}
+</script>
+</body>
+</html>
