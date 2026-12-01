@@ -5,164 +5,425 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>24 días para ti ❤️</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Pacifico&display=swap" rel="stylesheet">
+
 <style>
-*{box-sizing:border-box}
-body{
- margin:0;min-height:100vh;font-family:Georgia,serif;
- color:#64202d;
- background:linear-gradient(135deg,#f9e5e5,#fff5df,#dcebdd);
+:root {
+  --wine: #641d36;
+  --dark: #391323;
+  --pink: #f3c5d3;
+  --cream: #fff5eb;
+  --gold: #d9ad62;
 }
-.pantalla{display:none;min-height:100vh;align-items:center;
- justify-content:center;padding:20px}
-.activa{display:flex}
-.tarjeta{
- width:min(900px,100%);text-align:center;padding:35px 22px;
- background:#fffaf0;border:3px solid #dfb85e;
- border-radius:25px;box-shadow:0 10px 35px #64202d22
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--cream);
+  font-family: 'Nunito', sans-serif;
+  background:
+    radial-gradient(circle at top, #9b405e, transparent 48%),
+    linear-gradient(145deg, #35101f, #681e39 55%, #35101f);
+  overflow-x: hidden;
 }
-h1{font-size:clamp(38px,8vw,65px);color:#a51f35;margin:15px 0}
-h2{font-size:35px;color:#a51f35}
-p{font-size:18px;line-height:1.6}
-.etiqueta{color:#174c3b;font: bold 12px Arial;letter-spacing:3px}
-.foto{
- width:min(320px,90%);height:230px;margin:25px auto;
- border:8px solid white;outline:2px solid #dfb85e;
- border-radius:16px;overflow:hidden;background:#f5dfe2;
- display:flex;align-items:center;justify-content:center
+
+.snow {
+  position: fixed;
+  top: -20px;
+  color: white;
+  pointer-events: none;
+  z-index: 10;
+  animation: fall linear infinite;
+  opacity: .8;
 }
-.foto img{width:100%;height:100%;object-fit:cover}
-.boton{
- background:#a51f35;color:white;border:0;border-radius:30px;
- padding:15px 25px;font-size:17px;cursor:pointer
+@keyframes fall {
+  to { transform: translateY(110vh) rotate(360deg); }
 }
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:25px}
-.dia{
- background:linear-gradient(145deg,#fff,#f7e2e0);
- border:1px solid #d9b66d;border-radius:15px;
- min-height:100px;cursor:pointer;color:#64202d;
- box-shadow:0 4px 0 #d9b66d
+
+.cover {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 35px 20px;
+  position: relative;
 }
-.numero{display:block;font:bold 30px Arial;color:#a51f35}
-.dia span:last-child{font-size:12px}
-.volver{margin-top:25px;background:transparent;color:#a51f35;
- border:1px solid #a51f35;border-radius:20px;padding:10px 20px;cursor:pointer}
-.modal{display:none;position:fixed;inset:0;background:#000a;
- align-items:center;justify-content:center;padding:18px}
-.modal.visible{display:flex}
-.mensaje{
- background:#fffaf0;border:3px solid #dfb85e;border-radius:22px;
- padding:30px;max-width:500px;width:100%;text-align:center
+
+.eyebrow {
+  color: var(--gold);
+  letter-spacing: 4px;
+  font-weight: 900;
+  font-size: 12px;
+  text-transform: uppercase;
 }
-.mensaje h2{font-size:30px}
-.foto-mensaje{width:100%;max-height:230px;object-fit:cover;border-radius:12px}
-.cerrar{background:#174c3b;color:white;border:0;border-radius:20px;
- padding:12px 25px;cursor:pointer}
-@media(max-width:550px){.grid{grid-template-columns:repeat(3,1fr)}}
-@media(max-width:350px){.grid{grid-template-columns:repeat(2,1fr)}}
+
+h1 {
+  font-family: 'Pacifico', cursive;
+  font-size: clamp(42px, 9vw, 76px);
+  line-height: 1.3;
+  color: var(--pink);
+  text-shadow: 0 5px 20px #210b16;
+  margin: 12px 0;
+}
+
+.subtitle {
+  max-width: 500px;
+  color: #ffe9ed;
+  font-size: 17px;
+}
+
+.photo-frame {
+  width: min(290px, 80vw);
+  height: 340px;
+  padding: 10px;
+  background: linear-gradient(135deg, #f8dca8, #b77a38, #ffe7bd);
+  border-radius: 150px 150px 25px 25px;
+  margin: 25px 0;
+  box-shadow: 0 12px 45px #17071299;
+  transform: rotate(-2deg);
+}
+
+.photo-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 145px 145px 18px 18px;
+}
+
+.button {
+  border: 1px solid var(--gold);
+  background: linear-gradient(135deg, #f1c9d4, #d98da8);
+  color: #50172c;
+  padding: 15px 30px;
+  border-radius: 40px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 17px;
+  font-weight: 900;
+  cursor: pointer;
+  box-shadow: 0 7px 25px #17071288;
+  transition: .25s;
+}
+.button:hover {
+  transform: translateY(-4px) scale(1.04);
+}
+
+#calendar {
+  display: none;
+  min-height: 100vh;
+  padding: 45px 18px 70px;
+  text-align: center;
+}
+
+.section-title {
+  font-family: 'Pacifico', cursive;
+  font-size: clamp(34px, 7vw, 55px);
+  color: var(--pink);
+  margin: 8px 0;
+}
+
+.notice {
+  display: inline-block;
+  padding: 12px 20px;
+  margin: 18px auto 28px;
+  border: 1px solid #d9ad6288;
+  border-radius: 20px;
+  color: #ffe8c0;
+  background: #ffffff0c;
+}
+
+.grid {
+  width: min(850px, 100%);
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+
+.day {
+  min-height: 125px;
+  border: 1px solid var(--gold);
+  border-radius: 20px;
+  background: linear-gradient(145deg, #a44965, #641d36);
+  color: white;
+  cursor: pointer;
+  padding: 12px 5px;
+  box-shadow: 0 7px 15px #17071266;
+  transition: .25s;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+}
+.day:hover:not(:disabled) {
+  transform: translateY(-5px) rotate(-2deg);
+}
+.day strong {
+  font-family: 'Pacifico', cursive;
+  font-size: 31px;
+  color: #ffe2a5;
+}
+.day span { font-size: 13px; font-weight: 800; }
+.day:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+  filter: grayscale(.5);
+  background: #492132;
+}
+.day.opened {
+  background: linear-gradient(145deg, #e7b3c3, #a94d6b);
+  color: #45162a;
+}
+.day.opened strong { color: #641d36; }
+
+.back {
+  margin-top: 35px;
+  background: transparent;
+  color: var(--pink);
+  border: 1px solid var(--pink);
+  padding: 10px 22px;
+  border-radius: 25px;
+  cursor: pointer;
+  font-weight: 800;
+}
+
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  background: #160711dd;
+  justify-content: center;
+  align-items: center;
+  padding: 18px;
+}
+
+.modal-content {
+  position: relative;
+  width: min(480px, 100%);
+  max-height: 90vh;
+  overflow-y: auto;
+  background: linear-gradient(145deg, #fff3eb, #f5d5df);
+  color: #50172c;
+  border: 3px solid var(--gold);
+  border-radius: 28px;
+  padding: 30px 23px;
+  text-align: center;
+  animation: pop .35s ease;
+}
+@keyframes pop {
+  from { transform: scale(.75); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+.modal-content h2 {
+  font-family: 'Pacifico', cursive;
+  color: #842c4b;
+  font-size: 32px;
+}
+.modal-content p {
+  white-space: pre-wrap;
+  line-height: 1.8;
+  font-size: 16px;
+}
+.modal-content img {
+  display: none;
+  width: 100%;
+  max-height: 300px;
+  object-fit: cover;
+  border-radius: 18px;
+  margin: 15px 0;
+}
+.close {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  border: none;
+  background: transparent;
+  color: #641d36;
+  font-size: 28px;
+  cursor: pointer;
+}
+.footer {
+  color: #f4d3dc;
+  margin-top: 35px;
+  font-family: 'Pacifico', cursive;
+  font-size: 21px;
+}
+
+@media (max-width: 500px) {
+  .grid { grid-template-columns: repeat(3, 1fr); gap: 9px; }
+  .day { min-height: 105px; }
+}
 </style>
 </head>
+
 <body>
 
-<section id="portada" class="pantalla activa">
- <div class="tarjeta">
-  <div class="etiqueta">UNA NAVIDAD HECHA PARA NOSOTROS</div>
-  <h1>24 días para ti ❤️</h1>
-  <p>Preparé algo muy especial para ti. Cada día encontrarás
-  una sorpresa, un recuerdo o un mensajito hecho con mucho cariño.</p>
+<div id="snow"></div>
 
-  <div class="foto">
-   <img src="nosotros.jpg" alt="Nuestra foto"
-   onerror="this.style.display='none';this.parentElement.innerHTML='📷<br>Aquí va nuestra foto'">
+<section class="cover" id="cover">
+  <div class="eyebrow">Una Navidad especial ✨</div>
+  <h1>24 días para ti</h1>
+  <p class="subtitle">Un pequeño regalo lleno de recuerdos, cariño y momentos nuestros.</p>
+
+  <div class="photo-frame">
+    <img src="nosotros.jpg" alt="Nuestra foto"
+      onerror="this.style.display='none'; this.parentElement.style.background='#e9bdcc';">
   </div>
 
-  <button class="boton" onclick="entrar()">🎁 Abrir mi regalo</button>
-  <p>Con mucho cariño, para ti. ✨</p>
- </div>
+  <button class="button" onclick="showCalendar()">
+    Abrir mi regalo 🎁
+  </button>
+  <p style="color:#eec9d5; font-size:13px; margin-top:25px;">
+    Hecho con mucho cariño ❤️
+  </p>
 </section>
 
-<section id="calendario" class="pantalla">
- <div class="tarjeta">
-  <div class="etiqueta">DEL 1 AL 24 DE DICIEMBRE</div>
-  <h2>Nuestro calendario 🎄</h2>
-  <p>¡Abre cada regalito y descubre tu sorpresa!</p>
-  <div class="grid" id="dias"></div>
-  <button class="volver" onclick="volver()">← Volver a la portada</button>
- </div>
+<section id="calendar">
+  <div class="eyebrow">Nuestro pequeño diciembre</div>
+  <div class="section-title">Un regalo cada día</div>
+  <p class="subtitle" style="margin:auto;">
+    Cada ventanita guarda una sorpresa. Vuelve cada día para descubrir la siguiente.
+  </p>
+
+  <div class="notice" id="notice">✨ Tu calendario te espera...</div>
+  <div class="grid" id="grid"></div>
+  <div class="footer">Feliz Navidad ❤️</div>
+  <button class="back" onclick="goHome()">Volver a la portada</button>
 </section>
 
-<div class="modal" id="modal">
- <div class="mensaje">
-  <div class="etiqueta" id="numero"></div>
-  <h2 id="titulo"></h2>
-  <img id="fotoDia" class="foto-mensaje" hidden alt="Foto especial">
-  <p id="texto"></p>
-  <button class="cerrar" onclick="cerrar()">Cerrar ❤️</button>
- </div>
+<div class="modal" id="modal" onclick="closeOutside(event)">
+  <div class="modal-content">
+    <button class="close" onclick="closeModal()">×</button>
+    <div style="font-size:35px">🎀✨</div>
+    <h2 id="modalTitle"></h2>
+    <img id="modalPhoto" alt="Recuerdo">
+    <p id="modalText"></p>
+    <div style="font-size:25px">❤️</div>
+    <button class="button" onclick="closeModal()">Cerrar regalo</button>
+  </div>
 </div>
 
 <script>
-// EDITA LOS MENSAJES AQUÍ.
-// Para poner una foto en un día, escribe su nombre en "foto".
-// Si no quieres foto, deja foto: "".
+// EDITA AQUÍ TUS 24 SORPRESAS.
+// En "texto" escribe tu mensaje.
+// En "foto" escribe el nombre exacto de la imagen subida a GitHub.
+// Ejemplo: foto: "foto1.jpg"
 
 const sorpresas = [
-{titulo:"Una razón para sonreír",texto:"Me encanta tenerte en mi vida. Gracias por hacer mis días más bonitos. ❤️",foto:""},
-{titulo:"Un recuerdo",texto:"Hoy quiero recordar uno de esos momentos contigo que siempre me sacan una sonrisa.",foto:""},
-{titulo:"Un abrazo pendiente",texto:"Te debo un abrazo enorme, de esos que dicen mucho sin tener que explicar nada. 🤗",foto:""},
-{titulo:"Tu sonrisa",texto:"Tu sonrisa es una de mis cosas favoritas. Nunca dejes de regalarla.",foto:""},
-{titulo:"Un deseo",texto:"Deseo que esta Navidad te traiga alegría, tranquilidad y muchas cosas bonitas.",foto:""},
-{titulo:"Gracias",texto:"Gracias por cada conversación, cada risa y cada momento que compartimos.",foto:""},
-{titulo:"Nuestra canción",texto:"Hoy toca escuchar una canción que me recuerde a nosotros. 🎶",foto:""},
-{titulo:"Un plan",texto:"Tenemos pendiente una tarde de películas, algo rico y muchas risas. 🍿",foto:""},
-{titulo:"Un cumplido",texto:"Admiro tu forma de ser y esas pequeñas cosas que te hacen único.",foto:""},
-{titulo:"Un momento feliz",texto:"Espero que hoy encuentres algo que te haga feliz. Yo ya tengo una razón: tú.",foto:""},
-{titulo:"Una promesa",texto:"Prometo seguir cuidando los pequeños detalles y valorar nuestros momentos.",foto:""},
-{titulo:"Mitad del camino",texto:"¡Ya llegamos al día 12! Te mando un montón de cariño. ❤️",foto:""},
-{titulo:"Un deseo secreto",texto:"Mi deseo de hoy es que sigamos creando recuerdos bonitos juntos.",foto:""},
-{titulo:"Día de película",texto:"Elige una película y la vemos juntos cuando podamos.",foto:""},
-{titulo:"Un gracias especial",texto:"Gracias por escucharme y compartir parte de tu tiempo conmigo.",foto:""},
-{titulo:"Un beso",texto:"Te mando un beso enorme y todo mi cariño. 💋",foto:""},
-{titulo:"Algo que me gusta",texto:"Me gusta poder ser yo misma contigo y compartir tantas risas.",foto:""},
-{titulo:"Una aventura",texto:"Ojalá nos esperen muchos lugares nuevos y experiencias bonitas.",foto:""},
-{titulo:"Cuenta conmigo",texto:"En los días buenos y en los difíciles, recuerda que puedes contar conmigo.",foto:""},
-{titulo:"Un deseo navideño",texto:"Que nunca te falten motivos para reír, sueños por cumplir y personas que te quieran.",foto:""},
-{titulo:"Nuestro momento",texto:"Quiero que sigamos sumando recuerdos bonitos juntos.",foto:""},
-{titulo:"Casi Navidad",texto:"¡Faltan dos días! Espero que estas sorpresas te hayan alegrado.",foto:""},
-{titulo:"Un regalo invisible",texto:"Hoy mi regalo es recordarte lo importante y especial que eres para mí.",foto:""},
-{titulo:"Feliz Navidad",texto:"¡Feliz Navidad! Gracias por formar parte de mi vida. Te quiero. 🎄❤️",foto:""}
+ {titulo:"Día 1 ❤️", texto:"Escribe aquí tu primera sorpresa.", foto:""},
+ {titulo:"Día 2 🎀", texto:"Escribe aquí tu segunda sorpresa.", foto:""},
+ {titulo:"Día 3 ✨", texto:"Escribe aquí tu tercera sorpresa.", foto:""},
+ {titulo:"Día 4 💌", texto:"Escribe aquí tu cuarta sorpresa.", foto:""},
+ {titulo:"Día 5 🎁", texto:"Escribe aquí tu quinta sorpresa.", foto:""},
+ {titulo:"Día 6 ❤️", texto:"Escribe aquí tu sexta sorpresa.", foto:""},
+ {titulo:"Día 7 🎄", texto:"Escribe aquí tu séptima sorpresa.", foto:""},
+ {titulo:"Día 8 💗", texto:"Escribe aquí tu octava sorpresa.", foto:""},
+ {titulo:"Día 9 ✨", texto:"Escribe aquí tu novena sorpresa.", foto:""},
+ {titulo:"Día 10 💌", texto:"Escribe aquí tu décima sorpresa.", foto:""},
+ {titulo:"Día 11 🎀", texto:"Escribe aquí tu sorpresa.", foto:""},
+ {titulo:"Día 12 ❤️", texto:"Escribe aquí tu sorpresa.", foto:""},
+ {titulo:"Día 13 🎁", texto:"Escribe aquí tu sorpresa.", foto:""},
+ {titulo:"Día 14 ✨", texto:"Escribe aquí tu sorpresa.", foto:""},
+ {titulo:"Día 15 💗", texto:"Escribe aquí tu sorpresa.", foto:""},
+ {titulo:"Día 16 🎄", texto:"Escribe aquí tu sorpresa.", foto:""},
+ {titulo:"Día 17 💌", texto:"Escribe aquí tu sorpresa.", foto:""},
+ {titulo:"Día 18 ❤️", texto:"Escribe aquí tu sorpresa.", foto:""},
+ {titulo:"Día 19 🎀", texto:"Escribe aquí tu sorpresa.", foto:""},
+ {titulo:"Día 20 ✨", texto:"Escribe aquí tu sorpresa.", foto:""},
+ {titulo:"Día 21 🎁", texto:"Escribe aquí tu sorpresa.", foto:""},
+ {titulo:"Día 22 💗", texto:"Escribe aquí tu sorpresa.", foto:""},
+ {titulo:"Día 23 💌", texto:"Escribe aquí tu sorpresa.", foto:""},
+ {titulo:"Nuestra Navidad ❤️", texto:"Escribe aquí tu gran sorpresa del día 24.", foto:""}
 ];
 
-const contenedor=document.getElementById("dias");
+function showCalendar() {
+  document.getElementById("cover").style.display = "none";
+  document.getElementById("calendar").style.display = "block";
+  renderDays();
+  window.scrollTo(0,0);
+}
 
-sorpresas.forEach((s,i)=>{
- const boton=document.createElement("button");
- boton.className="dia";
- boton.innerHTML=`<span class="numero">${i+1}</span><span>DICIEMBRE 🎁</span>`;
- boton.onclick=()=>abrir(i);
- contenedor.appendChild(boton);
-});
+function goHome() {
+  document.getElementById("calendar").style.display = "none";
+  document.getElementById("cover").style.display = "flex";
+  window.scrollTo(0,0);
+}
 
-function entrar(){
- document.getElementById("portada").classList.remove("activa");
- document.getElementById("calendario").classList.add("activa");
+function renderDays() {
+  const grid = document.getElementById("grid");
+  const notice = document.getElementById("notice");
+  grid.innerHTML = "";
+
+  const now = new Date();
+  const isDecember = now.getMonth() === 11;
+  const today = isDecember ? now.getDate() : 0;
+  const available = Math.min(today, 24);
+
+  if (!isDecember) {
+    notice.textContent = "🎄 Las sorpresas se abrirán del 1 al 24 de diciembre.";
+  } else if (today < 1) {
+    notice.textContent = "🎄 ¡Pronto comenzará la magia!";
+  } else if (today >= 24) {
+    notice.textContent = "🎁 ¡Ya puedes descubrir los 24 regalos!";
+  } else {
+    notice.textContent = "✨ Ya tienes " + available + " sorpresa(s) disponible(s). ¡Vuelve mañana!";
+  }
+
+  sorpresas.forEach((item, index) => {
+    const day = index + 1;
+    const unlocked = isDecember && day <= available;
+    const button = document.createElement("button");
+    button.className = "day" + (unlocked ? " opened" : "");
+    button.disabled = !unlocked;
+    button.innerHTML = `<strong>${day}</strong><span>${unlocked ? "🎁 Abrir" : "🔒 Cerrado"}</span>`;
+    if (unlocked) button.onclick = () => openGift(index);
+    grid.appendChild(button);
+  });
 }
-function volver(){
- document.getElementById("calendario").classList.remove("activa");
- document.getElementById("portada").classList.add("activa");
+
+function openGift(index) {
+  const item = sorpresas[index];
+  document.getElementById("modalTitle").textContent = item.titulo;
+  document.getElementById("modalText").textContent = item.texto;
+
+  const photo = document.getElementById("modalPhoto");
+  if (item.foto.trim() !== "") {
+    photo.src = item.foto;
+    photo.style.display = "block";
+    photo.onerror = () => photo.style.display = "none";
+  } else {
+    photo.style.display = "none";
+  }
+
+  document.getElementById("modal").style.display = "flex";
 }
-function abrir(i){
- const s=sorpresas[i];
- document.getElementById("numero").textContent="DÍA "+(i+1)+" DE DICIEMBRE";
- document.getElementById("titulo").textContent=s.titulo;
- document.getElementById("texto").textContent=s.texto;
- const foto=document.getElementById("fotoDia");
- if(s.foto){
-  foto.src=s.foto;foto.hidden=false;
- }else{foto.hidden=true;foto.removeAttribute("src")}
- document.getElementById("modal").classList.add("visible");
+
+function closeModal() {
+  document.getElementById("modal").style.display = "none";
 }
-function cerrar(){
- document.getElementById("modal").classList.remove("visible");
+
+function closeOutside(event) {
+  if (event.target.id === "modal") closeModal();
+}
+
+// Nieve animada
+for (let i = 0; i < 35; i++) {
+  const flake = document.createElement("div");
+  flake.className = "snow";
+  flake.textContent = Math.random() > .5 ? "❄" : "✧";
+  flake.style.left = Math.random() * 100 + "vw";
+  flake.style.fontSize = (10 + Math.random() * 15) + "px";
+  flake.style.animationDuration = (6 + Math.random() * 10) + "s";
+  flake.style.animationDelay = (-Math.random() * 12) + "s";
+  document.getElementById("snow").appendChild(flake);
 }
 </script>
 </body>
