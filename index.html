@@ -73,7 +73,7 @@ textarea{min-height:85px}
 .piece{aspect-ratio:1;border:2px solid white;background-size:300% 300%;border-radius:5px}
 .piece.selected{outline:4px solid #e9c77e}
 #scratch{position:relative;max-width:600px;margin:auto}
-#scratch img{width:100%;height:350px;object-fit:cover}
+#scratch img{width:100%;height:140px;object-fit:cover}
 #fogCanvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
 .candle{font-size:85px;display:block;animation:float 2s infinite}
 .hidden{display:none}
@@ -107,7 +107,7 @@ footer{text-align:center;padding:25px;font:30px 'Great Vibes',cursive}
    <p>El día que comenzó nuestra historia</p>
    <div class="units" id="units"></div>
   </div>
-  <button class="mainbtn" onclick="enterCalendar()">Abrir nuestro calendario 💌</button>
+  <button class="mainbtn" id="enterButton" type="button">Abrir nuestro calendario 💌</button>
   <button class="mainbtn" onclick="activateNotifications()">🔔 Activar avisos</button>
   <button class="mainbtn" id="previewButton" style="display:none" onclick="enterPreview()">👀 Revisar las 25 sorpresas</button>
   <p>Hecho con mucho amor para mi mofiaaa ♡</p>
@@ -131,17 +131,20 @@ footer{text-align:center;padding:25px;font:30px 'Great Vibes',cursive}
 <div id="modal"><div class="panel"><div id="content"></div><button class="close" onclick="closeModal()">Volver al calendario ❤️</button></div></div>
 
 <script>
+"use strict";
 const YEAR=2026;
 const PREVIEW=new URLSearchParams(location.search).get("modo")==="revision";
 const START=new Date(2025,8,7);
-let opened;
-try {
-  opened = new Set(JSON.parse(localStorage.getItem("ryan-opened") || "[]"));
-} catch (error) {
-  opened = new Set();
-  localStorage.removeItem("ryan-opened");
+let opened=new Set();
+try{
+ opened=new Set(JSON.parse(localStorage.getItem("ryan-opened")||"[]"));
+}catch(error){
+ localStorage.removeItem("ryan-opened");
+ opened=new Set();
 }
 window.previewMode=PREVIEW;
+const todayDate=new Date();
+todayDate.setHours(0,0,0,0);
 
 const stories={
 1:["Así comenzó todo",`Quién iba a imaginar que una tarde cualquiera, entre un juego de béisbol y uno de voleibol, comenzaría una historia tan bonita.
@@ -233,19 +236,25 @@ No todo ha sido perfecto, pero cada experiencia nos ha enseñado algo. Espero qu
 
 Este calendario está lleno de detalles, pero ninguno puede expresar por completo lo mucho que significas para mí.
 
-Gracias por ser parte de mi vida. Te quiero muchísimo. 💗`]
+Gracias por ser parte de mi vida. 💗`]
 };
 
 function enterCalendar(){
- document.getElementById("cover").style.display="none";
- document.getElementById("calendarPage").style.display="block";
- window.scrollTo(0,0);
+ const cover=document.getElementById("cover");
+ const page=document.getElementById("calendarPage");
+ if(!cover||!page)return;
+ cover.style.display="none";
+ page.style.display="block";
+ renderDoors();
+ update();
+ window.scrollTo({top:0,behavior:"smooth"});
 }
+document.getElementById("enterButton").addEventListener("click",enterCalendar);
+
 function enterPreview(){
  window.previewMode=true;
  document.getElementById("previewLabel").style.display="block";
  enterCalendar();
- renderDoors();
 }
 function update(){
  document.getElementById("count").textContent=opened.size;
@@ -258,7 +267,7 @@ function modal(html){
 function closeModal(){document.getElementById("modal").classList.remove("show")}
 function mark(day){
  opened.add(day);
- localStorage.setItem("ryan-opened",JSON.stringify([...opened]));
+ try{localStorage.setItem("ryan-opened",JSON.stringify([...opened]));}catch(e){}
  update();
  renderDoors();
 }
@@ -277,72 +286,38 @@ function openDay(d){
 }
 function quiz(){
  const qs=[
-
-function quiz(){
- const qs=[
-  ["¿Dónde nos conocimos?","En un juego de voleibol y béisbol."],
-  ["¿Cuándo comenzamos oficialmente?","El 7 de septiembre de 2025."],
-  ["¿Qué me hace reír de ti?","Tus ocurrencias y tus bromas."],
-  ["¿Qué apodo me dices?","Mi sicaria."],
-  ["¿Cómo te digo yo?","Mi mofiaaa."],
-  ["¿Qué juego compartimos?","Roblox."],
-  ["¿Qué artista me recuerda a nosotros?","Romeo Santos."],
-  ["¿Qué lugares quiero conocer contigo?","Nueva York y París."],
-  ["¿Qué me gusta de tu personalidad?","Que eres inteligente, sincero y divertido."],
-  ["¿Qué recuerdo especial tenemos?","El día que fuimos a comprar mis pestañas."]
+ ["¿Dónde nos conocimos?","En un juego de voleibol y béisbol."],
+ ["¿Cuándo comenzamos oficialmente?","El 7 de septiembre de 2025."],
+ ["¿Qué me hace reír de ti?","Tus ocurrencias y tus bromas."],
+ ["¿Qué apodo me dices?","Mi sicaria."],
+ ["¿Cómo te digo yo?","Mi mofiaaa."],
+ ["¿Qué juego compartimos?","Roblox."],
+ ["¿Qué artista me recuerda a nosotros?","Romeo Santos."],
+ ["¿Qué lugares quiero conocer contigo?","Nueva York y París."],
+ ["¿Qué me gusta de tu personalidad?","Que eres inteligente, sincero y divertido."],
+ ["¿Qué recuerdo especial tenemos?","El día que fuimos a comprar mis pestañas."]
  ];
-
  let i=0;
- let respuestas=[];
-
- function mostrarPregunta(){
-  if(i>=qs.length){
-   modal(`
-    <h2>¡Terminaste! 💗</h2>
-    <p>¡Completaste las 10 preguntas de nuestra historia!</p>
-    <p>Espero que hayas disfrutado recordando nuestros momentos. 🥹</p>
-   `);
-   return;
-  }
-
-  modal(`
-   <h2>¿Cuánto sabes de nosotros?</h2>
-   <p>Pregunta ${i+1} de 10</p>
-   <div class="progress">
-    <i style="width:${(i+1)*10}%"></i>
-   </div>
-   <p><strong>${qs[i][0]}</strong></p>
-   <input id="answer" type="text" placeholder="Escribe tu respuesta">
-   <p id="answerReveal" class="hidden"></p>
-   <button class="action" onclick="revelarRespuesta()">Ver respuesta</button>
-   <button class="action" onclick="siguientePregunta()">Siguiente →</button>
-  `);
- }
-
  window.revelarRespuesta=function(){
-  const campo=document.getElementById("answer");
-  const revelacion=document.getElementById("answerReveal");
-  if(!campo||!revelacion)return;
-  revelacion.textContent="Respuesta: "+qs[i][1];
-  revelacion.classList.remove("hidden");
+  const answer=document.getElementById("answer");
+  const reveal=document.getElementById("answerReveal");
+  if(answer&&reveal){
+   reveal.textContent="Respuesta: "+qs[i][1];
+   reveal.classList.remove("hidden");
+  }
  };
-
  window.siguientePregunta=function(){
-  const campo=document.getElementById("answer");
-  respuestas.push(campo?campo.value:"");
   i++;
   mostrarPregunta();
  };
-
- mostrarPregunta();
-}
-
- let i=0;
- function show(){
-  if(i>=qs.length){modal(`<h2>¡Terminaste! 💗</h2><p>Espero que hayas recordado muchos momentos de nuestra historia.</p>`);return}
-  modal(`<h2>¿Cuánto sabes de nosotros?</h2><p>Pregunta ${i+1} de 10</p><p>${qs[i][0]}</p><input id="answer" type="text" placeholder="Escribe tu respuesta"><button class="action" onclick="document.getElementById('answerReveal').classList.remove('hidden')">Ver respuesta</button><p id="answerReveal" class="hidden">${qs[i][1]}</p><button class="action" onclick="i++;show()">Siguiente →</button>`);
+ function mostrarPregunta(){
+  if(i>=qs.length){
+   modal(`<h2>¡Terminaste! 💗</h2><p>¡Completaste las 10 preguntas de nuestra historia!</p><p>Espero que hayas disfrutado recordando nuestros momentos. 🥹</p>`);
+   return;
+  }
+  modal(`<h2>¿Cuánto sabes de nosotros?</h2><p>Pregunta ${i+1} de 10</p><div class="progress"><i style="width:${(i+1)*10}%"></i></div><p><strong>${qs[i][0]}</strong></p><input id="answer" type="text" placeholder="Escribe tu respuesta"><p id="answerReveal" class="hidden"></p><button class="action" onclick="revelarRespuesta()">Ver respuesta</button><button class="action" onclick="siguientePregunta()">Siguiente →</button>`);
  }
- show();
+ mostrarPregunta();
 }
 function slider(){
  modal(`<h2>¿Cuánto me haces reír?</h2><p>Elige un porcentaje.</p><input type="range" min="0" max="100" value="50" id="range" oninput="document.getElementById('percent').textContent=this.value+'%'"><h2 id="percent">50%</h2><button class="action" onclick="modal('<h2>¡100%! 😂💕</h2><p>Porque contigo siempre termino riéndome, incluso de tus ocurrencias más tontas.</p>')">Enviar respuesta</button>`);
@@ -351,7 +326,7 @@ function smell(){
  modal(`<h2>¿A qué huelo? 🌸</h2><p>Cierra los ojos e imagina que estoy cerca. Elige una opción.</p>${["🌸 A flores","🍓 A fresitas","🍦 A vainilla","🍬 A dulce","💗 A algo inolvidable"].map(x=>`<button class="option" onclick="saveChoice('Día 14','${x}')">${x}</button>`).join("")}`);
 }
 function saveChoice(k,v){
- localStorage.setItem(k,v);
+ try{localStorage.setItem(k,v)}catch(e){}
  modal(`<h2>¡Respuesta guardada! 💗</h2><p>Elegiste: ${v}</p><p>Esta respuesta queda guardada en este navegador.</p>`);
 }
 function selfie(){
@@ -441,7 +416,7 @@ function photos(){
  modal(`<h2>Elige tu foto favorita 📸</h2><p>¿Cuál de estas tres fotos te gusta más?</p><div class="memorygrid">${[1,2,3].map(n=>`<button class="option" onclick="choosePhoto(${n})"><img src="foto-23-${n}.jpg" alt="Foto ${n}"><br>Elegir foto ${n}</button>`).join("")}</div><p id="photoResult"></p>`);
 }
 function choosePhoto(n){
- localStorage.setItem("ryan-foto-favorita",n);
+ try{localStorage.setItem("ryan-foto-favorita",n)}catch(e){}
  document.getElementById("photoResult").innerHTML="¡Elegiste la foto "+n+"! 💗<br>Esta es tu favorita… pero para mí, las tres tienen algo especial porque en todas estás tú. 🥹";
 }
 function finalStart(){
@@ -495,6 +470,7 @@ function updateTimer(){
 }
 function renderDoors(){
  const grid=document.getElementById("grid");
+ if(!grid)return;
  grid.innerHTML="";
  for(let d=1;d<=25;d++){
   const date=new Date(YEAR,11,d);
@@ -532,22 +508,10 @@ function checkDailyNotification(){
  if(day<1||day>25)return;
  const key="ryan-notified-"+YEAR+"-"+day;
  if(localStorage.getItem(key))return;
- if("serviceWorker" in navigator){
-  navigator.serviceWorker.ready.then(reg=>{
-   if(reg.showNotification){
-    reg.showNotification("🎁 ¡Tienes una puertita nueva!",{
-     body:"Ryan, tu sorpresa del día "+day+" ya está disponible. ¡Entra a descubrirla! 💗",
-     icon:"nosotros.jpg"
-    });
-   }else{
-    new Notification("🎁 ¡Tienes una puertita nueva!",{body:"Ryan, tu sorpresa del día "+day+" ya está disponible. 💗"});
-   }
-  }).catch(()=>new Notification("🎁 ¡Tienes una puertita nueva!",{body:"Ryan, tu sorpresa del día "+day+" ya está disponible. 💗"}));
+ try{
+  new Notification("🎁 ¡Tienes una puertita nueva!",{body:"Ryan, tu sorpresa del día "+day+" ya está disponible. ¡Entra a descubrirla! 💗"});
   localStorage.setItem(key,"yes");
- }else{
-  new Notification("🎁 ¡Tienes una puertita nueva!",{body:"Ryan, tu sorpresa del día "+day+" ya está disponible. 💗"});
-  localStorage.setItem(key,"yes");
- }
+ }catch(e){}
 }
 function showPageNotice(){
  if(window.previewMode)return;
@@ -566,17 +530,18 @@ function snow(){
  s.style.left=Math.random()*100+"vw";s.style.fontSize=(10+Math.random()*18)+"px";s.style.animationDuration=(6+Math.random()*7)+"s";
  document.getElementById("snow").appendChild(s);setTimeout(()=>s.remove(),14000);
 }
-const todayDate=new Date();todayDate.setHours(0,0,0,0);
 renderDoors();
 if(PREVIEW){
  document.getElementById("previewButton").style.display="inline-block";
  document.getElementById("previewLabel").style.display="block";
 }
-update();updateTimer();setInterval(updateTimer,1000);setInterval(snow,450);
+update();
+updateTimer();
+setInterval(updateTimer,1000);
+setInterval(snow,450);
 showPageNotice();
 checkDailyNotification();
 setInterval(checkDailyNotification,60000);
 </script>
 </body>
 </html>
-
