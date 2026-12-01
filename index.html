@@ -134,7 +134,13 @@ footer{text-align:center;padding:25px;font:30px 'Great Vibes',cursive}
 const YEAR=2026;
 const PREVIEW=new URLSearchParams(location.search).get("modo")==="revision";
 const START=new Date(2025,8,7);
-const opened=new Set(JSON.parse(localStorage.getItem("ryan-opened")||"[]"));
+let opened;
+try {
+  opened = new Set(JSON.parse(localStorage.getItem("ryan-opened") || "[]"));
+} catch (error) {
+  opened = new Set();
+  localStorage.removeItem("ryan-opened");
+}
 window.previewMode=PREVIEW;
 
 const stories={
