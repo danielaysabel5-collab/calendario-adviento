@@ -3,97 +3,133 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Para mi Ryan 💗</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@600;700;800&family=Quicksand:wght@600;700&display=swap" rel="stylesheet">
 <style>
-:root{--vino:#650d2b;--rosa:#f5b7c9;--dorado:#e8c477;--crema:#fff7ed}
+:root{--wine:#541027;--pink:#f3b9ca;--gold:#e9c77e;--cream:#fff7ef}
 *{box-sizing:border-box}
-body{margin:0;background:linear-gradient(145deg,#39091e,#791b3d,#260716);color:var(--crema);font-family:Georgia,serif;min-height:100vh;overflow-x:hidden}
-button{cursor:pointer;font:inherit}
-#cover{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:25px;background:radial-gradient(circle,#a33b60,#39091e 70%)}
-#cover h1{font-size:clamp(36px,8vw,68px);color:#ffe0e9;text-shadow:0 0 25px #ff9dbd;animation:pulse 2s infinite}
-#cover p{font-size:19px}
-.gold{color:var(--dorado)}
-.mainbtn,.action{border:1px solid var(--dorado);background:linear-gradient(120deg,#8c1741,#c34d75);color:white;padding:13px 24px;border-radius:30px;margin:8px;box-shadow:0 0 18px #ff9cbd66}
-#calendarPage{display:none;max-width:1050px;margin:auto;padding:24px}
-header{text-align:center;padding:20px}
-header h1{color:#ffd5e2;font-size:clamp(30px,6vw,48px)}
-.counter{color:#f8d8e3;text-align:center;margin:15px}
-.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:13px}
-.door{min-height:115px;border:1px solid var(--dorado);border-radius:16px;background:linear-gradient(145deg,#a62c55,#4d0b27);color:white;box-shadow:0 5px 20px #0005;transition:.3s}
-.door:hover{transform:translateY(-5px) scale(1.03);box-shadow:0 0 22px #ffb7ce}
-.door b{display:block;font-size:29px;color:#ffe0a4}
-.door span{display:block;font-size:25px;margin:8px}
-.door small{font-size:12px}
-#modal{display:none;position:fixed;inset:0;z-index:5;background:#16040deF;overflow:auto;padding:18px;align-items:center;justify-content:center}
+body{margin:0;background:radial-gradient(circle,#843052,#39091e 75%);color:var(--cream);font-family:Quicksand,sans-serif;min-height:100vh;overflow-x:hidden}
+button{font:inherit;cursor:pointer}
+.script{font-family:'Great Vibes',cursive}
+.display{font-family:'Playfair Display',serif}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:20;overflow:hidden}
+.snow{position:absolute;top:-20px;color:white;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg);opacity:0}}
+@keyframes glow{50%{text-shadow:0 0 30px #ffc4d9,0 0 55px #ffd36c}}
+@keyframes float{50%{transform:translateY(-9px)}}
+@keyframes flame{50%{transform:scale(.8);opacity:.7}}
+#cover{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:radial-gradient(circle,#9d4569,#39091e 75%)}
+.coverbox{width:min(760px,100%);text-align:center;padding:25px;border:1px solid var(--gold);border-radius:30px;background:#ffffff0c;box-shadow:0 15px 60px #16030d}
+#cover h1{font:clamp(65px,13vw,115px) 'Great Vibes',cursive;color:#ffe0eb;margin:15px 0;animation:glow 3s infinite}
+.coverbox>p{font:italic 18px 'Playfair Display',serif;color:#ffe6d2}
+.photos{display:flex;justify-content:center;align-items:center;gap:12px;margin:25px auto;flex-wrap:wrap}
+.polaroid{background:#fff8ee;padding:8px 8px 22px;width:28%;min-width:100px;max-width:190px;box-shadow:0 8px 22px #16030d;transform:rotate(-5deg)}
+.polaroid:nth-child(2){transform:rotate(4deg) translateY(-8px);width:34%}
+.polaroid:nth-child(3){transform:rotate(6deg)}
+.polaroid img{width:100%;height:clamp(120px,24vw,185px);object-fit:cover}
+.polaroid span{display:block;color:#67213c;font-size:12px;padding-top:7px;font-weight:bold}
+.timer{max-width:550px;margin:20px auto;padding:18px;border:1px solid var(--gold);border-radius:22px;background:#300819aa}
+.timer h2{font:43px 'Great Vibes',cursive;color:#ffe1ea;margin:5px}
+.timer .date{font-weight:bold;color:#ffe0a4}
+.units{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:15px}
+.unit{background:#ffffff15;padding:10px 3px;border-radius:12px}
+.unit strong{display:block;font:800 25px 'Playfair Display',serif}
+.unit small{font-size:9px;letter-spacing:1px}
+.mainbtn,.action{background:linear-gradient(120deg,#8c1741,#c34d75);color:white;border:1px solid var(--gold);padding:13px 22px;border-radius:30px;margin:8px;box-shadow:0 5px 18px #16030d66}
+#calendarPage{display:none;max-width:1100px;margin:auto;padding:20px}
+header{text-align:center}
+header h1{font:clamp(42px,9vw,75px) 'Great Vibes',cursive;color:#ffe0eb}
+header p{font:italic 17px 'Playfair Display',serif}
+.progress{max-width:550px;height:9px;background:#ffffff33;border-radius:20px;margin:15px auto;overflow:hidden}
+.progress i{display:block;width:0;height:100%;background:var(--gold)}
+.counter{text-align:center;color:#ffe2e9}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:15px;padding:25px 5px}
+.door{min-height:125px;border:1px solid var(--gold);border-radius:20px;background:linear-gradient(145deg,#a53b61,#4d0b27);color:white;box-shadow:0 7px 20px #16030d88;transition:.3s}
+.door:nth-child(5n+1){transform:translateY(14px) rotate(-3deg)}
+.door:nth-child(5n+2){transform:translateY(-9px) rotate(2deg)}
+.door:nth-child(5n+3){transform:translateY(8px) rotate(-1deg)}
+.door:nth-child(5n+4){transform:translateY(-15px) rotate(3deg)}
+.door:nth-child(7n){min-height:150px}
+.door:hover:not(:disabled){transform:translateY(-6px) scale(1.05);box-shadow:0 0 25px #ffb7ce}
+.door:disabled{opacity:.48;filter:grayscale(.5);cursor:not-allowed}
+.door b{display:block;font:clamp(38px,6vw,58px) 'Great Vibes',cursive;color:#ffe0a4}
+.door span{display:block;font-size:25px;margin:5px}
+.door small{font-size:10px;font-weight:bold}
+#modal{display:none;position:fixed;inset:0;background:#16040df2;z-index:30;overflow:auto;padding:15px;align-items:center;justify-content:center}
 #modal.show{display:flex}
-.panel{position:relative;background:linear-gradient(145deg,#fff4ed,#f9dce5);color:#56142b;border:2px solid var(--dorado);border-radius:22px;padding:25px;width:min(760px,100%);max-height:92vh;overflow:auto;text-align:center;box-shadow:0 0 45px #ffabc8}
-.panel h2{font-size:clamp(25px,5vw,38px);color:#8b1d43}
-.panel p{font:17px/1.8 Arial,sans-serif;white-space:pre-line}
-.panel img{max-width:100%;max-height:340px;object-fit:cover;border-radius:15px;margin:10px}
-.close{position:sticky;bottom:0;background:#771638;color:white;border:0;border-radius:25px;padding:11px 22px;margin-top:18px}
-.heart{position:fixed;pointer-events:none;z-index:8;animation:fall 7s linear infinite;opacity:.8}
-@keyframes fall{from{transform:translateY(-10vh) rotate(0)}to{transform:translateY(110vh) rotate(360deg)}}
-@keyframes pulse{50%{transform:scale(1.04);text-shadow:0 0 35px #ff9dbd}}
-@keyframes flicker{0%,100%{transform:scale(1) rotate(-3deg);opacity:1}50%{transform:scale(.86) rotate(4deg);opacity:.75}}
-@keyframes glow{50%{box-shadow:0 0 50px #ffbb50}}
-textarea,input{width:100%;padding:12px;border:1px solid #c77b91;border-radius:12px;margin:8px 0;font:16px Arial}
-.option{display:block;width:100%;padding:13px;margin:8px 0;border:1px solid #b75b78;border-radius:12px;background:#fff;color:#681c37}
-.option.selected{background:#f5c4d4;border:2px solid #8d1e45}
-.progress{height:9px;background:#eac5d1;border-radius:20px;overflow:hidden;margin:15px 0}
-.progress i{display:block;height:100%;width:0;background:#a52c55}
-#scratch{position:relative;min-height:360px;border-radius:18px;overflow:hidden;background:#32101f;touch-action:pan-y}
-#scratch img{width:100%;height:360px;object-fit:cover;filter:blur(0)}
-#fog{position:absolute;inset:0;background:rgba(245,245,245,.91);backdrop-filter:blur(18px);display:flex;align-items:center;justify-content:center;color:#67213c;font:bold 22px Arial;text-align:center;padding:20px;touch-action:none}
-.candle{font-size:90px;display:block;animation:pulse 2s infinite}
-.flame{display:block;color:#ffad36;font-size:43px;animation:flicker .7s infinite;filter:drop-shadow(0 0 18px orange)}
+.panel{background:linear-gradient(145deg,#fff8f0,#f8dfe7);color:#54152d;border:2px solid var(--gold);border-radius:25px;padding:22px;width:min(760px,100%);max-height:94vh;overflow:auto;text-align:center}
+.panel h2{font:clamp(40px,8vw,60px) 'Great Vibes',cursive;color:#8b1d43;margin:8px}
+.panel p{font:700 16px/1.85 Quicksand,sans-serif;white-space:pre-line}
+.panel img{max-width:100%;max-height:330px;object-fit:cover;border-radius:14px;margin:9px}
+.letter{background:#fffdf8;border:1px solid #e5c69d;padding:18px;border-radius:15px;text-align:left}
+.letter p{font:700 16px/1.9 Quicksand,sans-serif}
+.close{background:#771638;color:white;border:1px solid var(--gold);padding:11px 22px;border-radius:25px;margin-top:15px}
+.option{display:block;width:100%;padding:13px;margin:8px 0;background:white;color:#681c37;border:1px solid #b75b78;border-radius:12px;font-weight:bold}
+input[type=text],textarea{width:100%;padding:12px;border:1px solid #c77b91;border-radius:12px;margin:8px 0;font:700 15px Quicksand}
+textarea{min-height:85px}
 .memorygrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.memorygrid img{width:100%;height:150px;object-fit:cover;border-radius:12px}
-.envelope{font-size:55px;background:#f5d5df;border:1px solid #b66a80;border-radius:14px;padding:15px;margin:8px}
-footer{text-align:center;padding:25px;color:#f5cada}
-@media(max-width:650px){.grid{grid-template-columns:repeat(3,1fr);gap:8px}.door{min-height:100px}.memorygrid{grid-template-columns:repeat(2,1fr)}}
+.memorygrid img{width:100%;height:140px;object-fit:cover}
+.envelope{font-size:48px;background:#f5d5df;padding:14px;border-radius:15px;margin:8px}
+#puzzle{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;max-width:390px;margin:15px auto}
+.piece{aspect-ratio:1;border:2px solid white;background-size:300% 300%;border-radius:5px}
+.piece.selected{outline:4px solid #e9c77e}
+#scratch{position:relative;max-width:600px;margin:auto;touch-action:none}
+#scratch img{width:100%;height:350px;object-fit:cover}
+#fogCanvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+.candle{font-size:85px;display:block;animation:float 2s infinite}
+.flame{font-size:42px;display:block;animation:flame .7s infinite}
+footer{text-align:center;padding:25px;font:30px 'Great Vibes',cursive}
+@media(max-width:650px){.grid{grid-template-columns:repeat(3,1fr);gap:9px}.door{min-height:105px}.memorygrid{grid-template-columns:repeat(2,1fr)}.memorygrid img{height:120px}}
 </style>
 </head>
 <body>
+<div id="snow"></div>
 
 <div id="cover">
-  <div style="font-size:55px">🎄✨💗✨🎄</div>
-  <h1># Mofiaaa ryaaaann 💕</h1>
-  <p>Preparé 25 sorpresas para ti...</p>
-  <p class="gold">Una por cada día, con mucho cariño.</p>
+ <div class="coverbox">
+  <div style="font-size:38px">🎄✨💗✨🎄</div>
+  <h1># Mofiaaa ryaaaann</h1>
+  <p>25 sorpresas guardadas especialmente para ti...</p>
+  <div class="photos">
+   <div class="polaroid"><img src="yo-pequena.webp" alt="Yo pequeña"><span>Yo pequeñita ♡</span></div>
+   <div class="polaroid"><img src="nosotros.jpg" alt="Nosotros"><span>Nuestra historia ♡</span></div>
+   <div class="polaroid"><img src="el-pequeno.webp" alt="Ryan pequeño"><span>Tú pequeñito ♡</span></div>
+  </div>
+  <div class="timer">
+   <h2>Nuestro comienzo</h2>
+   <div class="date">7 de septiembre de 2025</div>
+   <p>El día que comenzó nuestra historia</p>
+   <div class="units" id="units"></div>
+  </div>
   <button class="mainbtn" onclick="enterCalendar()">Abrir nuestro calendario 💌</button>
-</div>
-
-<div id="calendarPage">
-<header>
-  <div style="font-size:35px">❄️🎄💗🎄❄️</div>
-  <h1>Nuestro calendario de Adviento</h1>
-  <p>25 días, muchos recuerdos y una historia muy nuestra.</p>
-</header>
-<div class="counter"><span id="count">0</span> de 25 sorpresas descubiertas</div>
-<div class="progress"><i id="bar"></i></div>
-<section class="grid" id="grid"></section>
-<footer>Hecho especialmente para mi mofiaaa. 💗</footer>
-</div>
-
-<div id="modal">
- <div class="panel">
-  <div id="content"></div>
-  <button class="close" onclick="closeModal()">Volver al calendario ❤️</button>
+  <p>Hecho con mucho amor para mi mofiaaa ♡</p>
  </div>
 </div>
 
+<div id="calendarPage">
+ <header>
+  <div style="font-size:36px">❄️🎄💗🎄❄️</div>
+  <h1>Nuestro calendario de Adviento</h1>
+  <p>Una sorpresa por cada día, 25 pedacitos de nuestra historia.</p>
+  <div class="date">Diciembre de 2026</div>
+ </header>
+ <div class="counter"><span id="count">0</span> de 25 sorpresas descubiertas</div>
+ <div class="progress"><i id="bar"></i></div>
+ <section class="grid" id="grid"></section>
+ <footer>Con cariño, para mi mofiaaa 💗</footer>
+</div>
+
+<div id="modal"><div class="panel"><div id="content"></div><button class="close" onclick="closeModal()">Volver al calendario ❤️</button></div></div>
+
 <script>
-const photoCouple="nosotros.jpg";
-const photoMe="yo-pequena.webp";
-const photoRyan="el-pequeno.webp";
+const opened=new Set(JSON.parse(localStorage.getItem("ryan-opened")||"[]"));
+const START=new Date(2025,8,7);
+const YEAR=2026;
+const today=new Date();
+const todayDate=new Date(today.getFullYear(),today.getMonth(),today.getDate());
 
-/* Añade aquí tus propias fotos con estos nombres:
-   foto-23-1.jpg, foto-23-2.jpg, foto-23-3.jpg
-   recuerdo-25-1.jpg, recuerdo-25-2.jpg, etc.
-*/
-
-const stories = {
+const stories={
 1:["Así comenzó todo",`Quién iba a imaginar que una tarde cualquiera, entre un juego de béisbol y uno de voleibol, comenzaría una historia tan bonita.
 
 Todo empezó mientras yo jugaba voleibol. Allí apareciste tú y nos cruzamos las miradas. Después Instagram hizo lo suyo y apareciste entre mis sugerencias. Pensé: «¡Pero si ese es el niño del juego pasado!».
@@ -186,88 +222,104 @@ Este calendario está lleno de detalles, pero ninguno puede expresar por complet
 Gracias por ser parte de mi vida. Te quiero muchísimo. 💗`]
 };
 
-let opened=new Set(JSON.parse(localStorage.getItem("ryan-opened")||"[]"));
 function enterCalendar(){
  document.getElementById("cover").style.display="none";
  document.getElementById("calendarPage").style.display="block";
+ window.scrollTo(0,0);
 }
 function update(){
  document.getElementById("count").textContent=opened.size;
- document.getElementById("bar").style.width=(opened.size/25*100)+"%";
+ document.getElementById("bar").style.width=opened.size/25*100+"%";
 }
 function modal(html){
  document.getElementById("content").innerHTML=html;
  document.getElementById("modal").classList.add("show");
 }
 function closeModal(){document.getElementById("modal").classList.remove("show")}
-function textDay(day){
- const [title,body]=stories[day];
- modal(`<div style="font-size:45px">💗</div><h2>Día ${day}: ${title}</h2><p>${body}</p>${day===1?`<img src="${photoCouple}" alt="Nosotros">`:day===2?`<img src="${photoRyan}" alt="Ryan">`:""}`);
+function mark(day){
+ opened.add(day);
+ localStorage.setItem("ryan-opened",JSON.stringify([...opened]));
+ update();
 }
-function openDay(day){
- opened.add(day);localStorage.setItem("ryan-opened",JSON.stringify([...opened]));update();
- if(stories[day])return textDay(day);
- if(day===8)return quiz();
- if(day===13)return sliderGame();
- if(day===14)return smellGame();
- if(day===16)return selfieGame();
- if(day===17)return futureGame();
- if(day===19)return bucketGame();
- if(day===20)return envelopes();
- if(day===21)return reasonsGame();
- if(day===22)return dreamsGame();
- if(day===23)return photoGame();
- if(day===25)return christmasFinal();
+function textDay(d){
+ const [title,body]=stories[d];
+ modal(`<h2>Día ${d}: ${title}</h2><div class="letter"><p>${body}</p></div>${d===1?'<img src="nosotros.jpg" alt="Nosotros">':d===2?'<img src="el-pequeno.webp" alt="Ryan pequeño">':''}`);
+}
+function openDay(d){
+ const allowed=todayDate.getFullYear()===YEAR&&todayDate.getMonth()===11&&todayDate.getDate()>=d;
+ if(!allowed){modal(`<h2>¡Todavía no! 🎁</h2><p>Esta sorpresa se abrirá el ${d} de diciembre de 2026. ¡Ten paciencia, mi mofiaaa! 💗</p>`);return}
+ mark(d);
+ if(stories[d])return textDay(d);
+ const games={8:quiz,13:slider,14:smell,16:selfie,17:future,19:bucket,20:envelopes,21:puzzleStart,22:dreams,23:photos,25:finalStart};
+ if(games[d])games[d]();
+ else modal(`<h2>Una sorpresa para ti 💗</h2>`);
 }
 function quiz(){
- let qs=[
+ const qs=[
  ["¿Dónde nos conocimos?","En un juego de voleibol y béisbol."],
- ["¿En qué fecha comenzamos oficialmente?","El 7 de septiembre de 2025."],
+ ["¿Cuándo comenzamos oficialmente?","El 7 de septiembre de 2025."],
  ["¿Qué me hace reír de ti?","Tus ocurrencias y tus bromas."],
  ["¿Qué apodo me dices?","Mi sicaria."],
  ["¿Cómo te digo yo?","Mi mofiaaa."],
  ["¿Qué juego compartimos?","Roblox."],
  ["¿Qué artista me recuerda a nosotros?","Romeo Santos."],
- ["¿Qué lugar quiero conocer contigo?","Nueva York y París."],
+ ["¿Qué lugares quiero conocer contigo?","Nueva York y París."],
  ["¿Qué me gusta de tu personalidad?","Que eres inteligente, sincero y divertido."],
  ["¿Qué recuerdo especial tenemos?","El día que fuimos a comprar mis pestañas."]
  ];
  let i=0;
  function show(){
-  if(i===qs.length){modal(`<h2>¡Terminaste! 💗</h2><p>Espero que hayas recordado muchos momentos de nuestra historia.</p>`);return}
-  modal(`<h2>Pregunta ${i+1} de 10</h2><p>${qs[i][0]}</p><input id="answer" placeholder="Escribe tu respuesta..."><button class="action" onclick="document.getElementById('answer').value='${qs[i][1].replace(/'/g,"")}';">Ver respuesta</button><button class="action" onclick="i++;show()">Siguiente</button><p><small>Respuesta esperada: ${qs[i][1]}</small></p>`);
+  if(i>=qs.length){modal(`<h2>¡Terminaste! 💗</h2><p>Espero que hayas recordado muchos momentos de nuestra historia.</p>`);return}
+  modal(`<h2>¿Cuánto sabes de nosotros?</h2><p>Pregunta ${i+1} de 10</p><p>${qs[i][0]}</p><input id="answer" type="text" placeholder="Escribe tu respuesta"><button class="action" onclick="document.getElementById('answerReveal').classList.remove('hidden')">Ver respuesta</button><p id="answerReveal" class="hidden">${qs[i][1]}</p><button class="action" onclick="i++;show()">Siguiente →</button>`);
  }
  show();
 }
-function sliderGame(){
- modal(`<h2>¿Cuánto me haces reír?</h2><p>Elige qué porcentaje de tus sonrisas crees que consigues sacar.</p><input id="percent" type="range" min="0" max="100" value="50" oninput="document.getElementById('number').textContent=this.value+'%'"><h2 id="number">50%</h2><button class="action" onclick="modal('<h2>¡100%! 😂💕</h2><p>Porque contigo siempre termino riéndome, incluso de tus ocurrencias más tontas.</p>')">Enviar respuesta</button>`);
+function slider(){
+ modal(`<h2>¿Cuánto me haces reír?</h2><p>Elige un porcentaje.</p><input type="range" min="0" max="100" value="50" id="range" oninput="document.getElementById('percent').textContent=this.value+'%'"><h2 id="percent">50%</h2><button class="action" onclick="modal('<h2>¡100%! 😂💕</h2><p>Porque contigo siempre termino riéndome, incluso de tus ocurrencias más tontas.</p>')">Enviar respuesta</button>`);
 }
-function smellGame(){
- modal(`<h2>¿A qué huelo? 🌸</h2><p>Cierra los ojos un momento e imagina que estoy cerca. Ahora elige lo que recuerdas.</p>${["🌸 A flores","🍓 A fresitas","🍦 A vainilla","🍬 A dulce","💗 A algo que no se puede olvidar"].map(x=>`<button class="option" onclick="saveChoice('Día 14', '${x}')">${x}</button>`).join("")}`);
+function smell(){
+ modal(`<h2>¿A qué huelo? 🌸</h2><p>Cierra los ojos e imagina que estoy cerca. Elige una opción.</p>${["🌸 A flores","🍓 A fresitas","🍦 A vainilla","🍬 A dulce","💗 A algo inolvidable"].map(x=>`<button class="option" onclick="saveChoice('Día 14','${x}')">${x}</button>`).join("")}`);
 }
-function saveChoice(key,value){
- localStorage.setItem(key,value);
- modal(`<h2>¡Respuesta guardada! 💗</h2><p>Tu elección fue: ${value}</p>`);
+function saveChoice(k,v){
+ localStorage.setItem(k,v);
+ modal(`<h2>¡Respuesta guardada! 💗</h2><p>Elegiste: ${v}</p><p>Esta respuesta queda guardada en este navegador.</p>`);
 }
-function selfieGame(){
- modal(`<h2>¡Quiero verte! 📸</h2><p>Llegaste hasta aquí, pero todavía me debes algo… Quiero una selfie tuya ahora mismo. No vale hacer trampa. 😂💕</p><input type="file" accept="image/*" capture="user" onchange="previewSelfie(event)"><div id="selfiePreview"></div>`);
+function selfie(){
+ modal(`<h2>¡Quiero verte! 📸</h2><p>Quiero una selfie tuya ahora mismo. 😂💕</p><input type="file" accept="image/*" capture="user" onchange="previewSelfie(event)"><div id="preview"></div>`);
 }
 function previewSelfie(e){
  const f=e.target.files[0];if(!f)return;
  const u=URL.createObjectURL(f);
- document.getElementById("selfiePreview").innerHTML=`<img src="${u}"><p>¡Selfie lista! Guárdala y envíamela. 💗</p>`;
+ document.getElementById("preview").innerHTML=`<img src="${u}"><p>¡Selfie lista! 💗</p><a href="${u}" download="selfie-ryan.jpg">Guardar selfie</a><p>Para que ella también la vea, envíasela por otro medio.</p>`;
 }
-function futureGame(){
- const questions=["¿Qué te gustaría que nunca cambiara entre nosotros?","¿Qué crees que deberíamos mejorar como pareja?","¿Cómo imaginas nuestra relación dentro de cinco años?","¿Qué harías si algún día sentimos que perdemos nuestra conexión?","¿Qué promesa te gustaría que nos hiciéramos para el futuro?"];
- modal(`<h2>¿Y nosotros en el futuro? 💗</h2><p>Responde estas preguntas con sinceridad.</p>${questions.map((q,i)=>`<p><b>${i+1}. ${q}</b></p><textarea placeholder="Tu respuesta..."></textarea>`).join("")}<button class="action" onclick="saveChoice('Día 17','Respuestas completadas')">Terminar</button><p>No sé qué nos espera más adelante, pero espero que los dos sigamos eligiéndonos, aprendiendo y mejorando. 💗</p>`);
+function future(){
+ const qs=["¿Qué te gustaría que nunca cambiara entre nosotros?","¿Qué crees que deberíamos mejorar como pareja?","¿Cómo imaginas nuestra relación dentro de cinco años?","¿Qué harías si algún día sentimos que perdemos nuestra conexión?","¿Qué promesa te gustaría que nos hiciéramos para el futuro?"];
+ modal(`<h2>¿Y nosotros en el futuro? 💗</h2>${qs.map((q,i)=>`<p><b>${i+1}. ${q}</b></p><textarea class="futureAnswer" placeholder="Tu respuesta..."></textarea>`).join("")}<button class="action" onclick="downloadAnswers()">Guardar respuestas</button><p>Espero que sigamos eligiéndonos, aprendiendo y mejorando. 💗</p>`);
 }
-function bucketGame(){
- let items=["Tener una cita especial","Tomarnos muchas fotos juntos","Pasar una Navidad juntos","Conocer un lugar nuevo","Celebrar muchos aniversarios","Crear recuerdos que nunca olvidemos"];
- modal(`<h2>Las cosas que todavía quiero vivir contigo 💕</h2><p>Marca las experiencias que también quieres vivir.</p>${items.map(x=>`<label style="display:block;text-align:left;margin:12px"><input type="checkbox"> ${x}</label>`).join("")}<p>Todavía nos quedan muchísimas cosas bonitas por vivir. Y espero que podamos cumplirlas juntos, poquito a poquito.</p>`);
+function downloadAnswers(){
+ const txt=[...document.querySelectorAll(".futureAnswer")].map((x,i)=>(i+1)+". "+x.value).join("\n\n");
+ downloadText("respuestas-futuro.txt",txt);
 }
+function downloadText(name,txt){
+ const a=document.createElement("a"),u=URL.createObjectURL(new Blob([txt],{type:"text/plain"}));
+ a.href=u;a.download=name;a.click();URL.revokeObjectURL(u);
+}
+function bucket(){
+ const items=["Tener una cita especial","Tomarnos muchas fotos juntos","Pasar una Navidad juntos","Conocer un lugar nuevo","Celebrar muchos aniversarios","Crear recuerdos inolvidables"];
+ modal(`<h2>Las cosas que todavía quiero vivir contigo 💕</h2><p>Marca las experiencias que también quieres vivir.</p>${items.map(x=>`<label style="display:block;text-align:left;margin:12px;font-weight:bold"><input type="checkbox"> ${x}</label>`).join("")}<p>Todavía nos quedan muchísimas cosas bonitas por vivir. 💗</p>`);
+}
+const envelopesData=[
+["Cuando estés triste","Ojalá pudiera recordarte ahora mismo lo importante que eres. No tienes que poder con todo siempre. 💗"],
+["Cuando me extrañes","Piensa en uno de nuestros recuerdos bonitos. Yo también guardo muchos momentos contigo."],
+["Cuando tengas un mal día","Un día difícil no significa una vida difícil. Mañana puede ser mejor. Te mando todo mi cariño."],
+["Cuando necesites reírte","Recuerda que eres mi mofiaaa dramático. 😂"],
+["Cuando quieras recordar cuánto te quiero","Eres una persona muy especial para mí. Nunca lo olvides. 💕"]
+];
 function envelopes(){
- let items=[["Cuando estés triste","Ojalá pudiera recordarte ahora mismo lo importante que eres. No tienes que poder con todo siempre. 💗"],["Cuando me extrañes","Piensa en uno de nuestros recuerdos bonitos. Yo también guardo muchos momentos contigo."],["Cuando tengas un mal día","Un día difícil no significa una vida difícil. Mañana puede ser mejor. Te mando todo mi cariño."],["Cuando necesites reírte","Recuerda que eres mi mofiaaa dramático. 😂"],["Cuando quieras recordar cuánto te quiero","Eres una persona muy especial para mí. Nunca lo olvides. 💕"]];
- modal(`<h2>Abre una sorpresa cuando… 💌</h2>${items.map((x,i)=>`<button class="option" onclick="modal('<h2>${x[0]}</h2><p>${x[1]}</p>')">💌 ${x[0]}</button>`).join("")}`);
+ modal(`<h2>Abre esta sorpresa cuando… 💌</h2>${envelopesData.map((x,i)=>`<button class="option" onclick="showEnvelope(${i})">💌 ${x[0]}</button>`).join("")}`);
+}
+function showEnvelope(i){
+ modal(`<div class="envelope">💌</div><h2>${envelopesData[i][0]}</h2><div class="letter"><p>${envelopesData[i][1]}</p></div><button class="action" onclick="envelopes()">Volver a los sobres</button>`);
 }
 const reasons=[
 "Tu forma de hacerme reír","Tu inteligencia","Tu carisma","Tu sinceridad","Tus ocurrencias","Tu manera de cantar","Tus llamadas inesperadas","Tus bromas","Tu personalidad","Tu sonrisa",
@@ -277,44 +329,76 @@ const reasons=[
 "Por nuestros planes","Por nuestras aventuras","Por nuestra city ideal","Por las veces que jugamos","Por las veces que hablamos","Por los recuerdos que guardo","Por lo que hemos aprendido","Por las oportunidades","Por tu forma de ser","Por tu manera de expresarte",
 "Por cómo eres con tus sueños","Porque quiero verte triunfar","Por tu creatividad","Por tu entusiasmo","Por tus ideas locas","Por tu humor","Por tu voz","Por tus mensajes","Por tu forma de sorprenderme","Por lo que compartimos",
 "Por nuestras metas","Por los lugares que soñamos conocer","Por Nueva York","Por París","Por las fotos que nos faltan","Por las citas que tendremos","Por las Navidades futuras","Por los aniversarios que vienen","Por cada abrazo","Por cada sonrisa",
-"Por tu forma de aprender","Por tu inteligencia","Por tu autenticidad","Por tu valentía","Por tus ganas de crecer","Por tus talentos","Por lo que puedes lograr","Por tu futuro","Por tu esfuerzo","Por tus sueños",
-"Por las pequeñas cosas","Por las grandes conversaciones","Por cada recuerdo bonito","Por las risas inesperadas","Por las palabras bonitas","Por la confianza que construimos","Por lo que hemos superado","Por nuestra conexión","Por todo lo que nos falta vivir","Porque eres especial para mí",
-"Porque haces parte de mi historia","Porque quiero seguir conociéndote","Porque me gusta compartir contigo","Porque eres mi Ryan","Porque nuestra historia es única","Porque me haces feliz","Porque me inspiras cariño","Porque eres importante para mí","Porque eres alguien increíble","Simplemente, porque eres tú 💗"
+"Por tu forma de aprender","Por tu autenticidad","Por tu valentía","Por tus ganas de crecer","Por tus talentos","Por lo que puedes lograr","Por tu futuro","Por tu esfuerzo","Por tus sueños","Por las pequeñas cosas",
+"Por las grandes conversaciones","Por cada recuerdo bonito","Por las risas inesperadas","Por las palabras bonitas","Por la confianza que construimos","Por lo que hemos superado","Por nuestra conexión","Por todo lo que nos falta vivir","Porque eres especial para mí","Porque haces parte de mi historia",
+"Porque quiero seguir conociéndote","Porque me gusta compartir contigo","Porque eres mi Ryan","Porque nuestra historia es única","Porque me haces feliz","Porque me inspiras cariño","Porque eres importante para mí","Porque eres alguien increíble","Simplemente, porque eres tú 💗"
 ];
-function reasonsGame(){
- modal(`<h2>100 cosas que amo de ti 💗</h2><img src="${photoCouple}" alt="Foto de nosotros"><p>Arma nuestro recuerdo y descubre las 100 razones.</p><button class="action" onclick="showReasons()">Descubrir mis 100 razones</button>`);
+let order=[],selected=null;
+function puzzleStart(){
+ modal(`<h2>100 cosas que amo de ti 💗</h2><p>Arma nuestra fotografía. Toca dos piezas para intercambiarlas.</p><div id="puzzle"></div><p id="puzzleStatus">Arma las nueve piezas para completar el recuerdo.</p><button class="action" onclick="showReasons()">Ver las 100 razones</button>`);
+ order=[0,1,2,3,4,5,6,7,8].sort(()=>Math.random()-.5);
+ if(order.every((x,i)=>x===i))order.reverse();
+ selected=null;renderPuzzle();
+}
+function renderPuzzle(){
+ const p=document.getElementById("puzzle");if(!p)return;
+ p.innerHTML="";
+ order.forEach((piece,pos)=>{
+  const b=document.createElement("button");
+  b.className="piece"+(selected===pos?" selected":"");
+  b.style.backgroundImage="url('puzzle-21.jpg')";
+  b.style.backgroundPosition=(piece%3*50)+"% "+(Math.floor(piece/3)*50)+"%";
+  b.onclick=()=>selectPiece(pos);p.appendChild(b);
+ });
+ const correct=order.filter((v,i)=>v===i).length;
+ document.getElementById("puzzleStatus").textContent=correct+" de 9 piezas en su lugar. "+(correct===9?"¡Lo lograste! 💗":"");
+}
+function selectPiece(pos){
+ if(selected===null)selected=pos;
+ else{[order[selected],order[pos]]=[order[pos],order[selected]];selected=null}
+ renderPuzzle();
 }
 function showReasons(){
- modal(`<h2>100 razones 💗</h2><div style="text-align:left;line-height:2">${reasons.map((r,i)=>`${i+1}. 💗 ${r}`).join("<br>")}</div>`);
+ modal(`<h2>100 razones por las que te amo 💗</h2><img src="nosotros.jpg" alt="Nosotros"><div class="letter" style="max-height:55vh;overflow:auto">${reasons.map((r,i)=>`<p>${i+1}. 💗 ${r}</p>`).join("")}</div>`);
 }
-function dreamsGame(){
- modal(`<h2>Los sueños que quiero verte cumplir ✨</h2><div id="dream" style="padding:30px;background:#fff;color:#67213c;border-radius:15px;filter:blur(7px);transition:1s">Quiero verte tener tu propia boutique de ropa, construir ese negocio con el que tanto sueñas y llegar a ser millonario. Quiero que algún día mires atrás y puedas decir: «Lo logré».</div><button class="action" onclick="document.getElementById('dream').style.filter='none'">Descubrir tu sueño</button><p>Nunca dejes de soñar en grande, Ryan. 💗</p>`);
+function dreams(){
+ modal(`<h2>Los sueños que quiero verte cumplir ✨</h2><div id="dream" style="padding:25px;background:#fff;color:#67213c;border:8px solid #d7b28a;border-radius:12px;font-weight:bold;line-height:1.8;filter:blur(8px);transition:.5s">Quiero verte tener tu propia boutique de ropa, construir ese negocio con el que tanto sueñas y llegar a ser millonario. Quiero que algún día mires atrás y puedas decir: «Lo logré».</div><p>Pasa el dedo por la ventana para descubrir tu sueño.</p><button class="action" onclick="document.getElementById('dream').style.filter='none'">Descubrir todo</button><p>Nunca dejes de soñar en grande, Ryan. 💗</p>`);
+ const el=document.getElementById("dream");
+ el.addEventListener("pointermove",()=>el.style.filter="none",{once:true});
+ el.addEventListener("touchstart",()=>el.style.filter="none",{once:true});
 }
-function photoGame(){
- modal(`<h2>Elige tu foto favorita 📸</h2><p>¿Cuál de estas tres fotos te gusta más?</p><div class="memorygrid">${[1,2,3].map(n=>`<button class="option" onclick="saveChoice('Foto favorita del día 23','Foto ${n}')"><img src="foto-23-${n}.jpg" onerror="this.src='nosotros.jpg'"><br>Elegir foto ${n}</button>`).join("")}</div><p>Esta es tu favorita… pero para mí, las tres tienen algo especial porque en todas estás tú. 🥹</p>`);
+function photos(){
+ modal(`<h2>Elige tu foto favorita 📸</h2><p>¿Cuál de estas tres fotos te gusta más?</p><div class="memorygrid">${[1,2,3].map(n=>`<button class="option" onclick="choosePhoto(${n})"><img src="foto-23-${n}.jpg" alt="Foto ${n}"><br>Elegir foto ${n}</button>`).join("")}</div><p id="photoResult"></p>`);
 }
-function christmasFinal(){
- modal(`<div style="padding:10px"><h2>Una última sorpresa…</h2><p>Antes de continuar, cierra los ojos unos segundos y piensa en nosotros. 💗</p><span class="candle">🕯️</span><span class="flame">🔥</span><p>Cuando estés listo, enciende nuestra lucecita.</p><button class="action" onclick="lightCandle()">Encender la vela ✨</button></div>`);
+function choosePhoto(n){
+ localStorage.setItem("ryan-foto-favorita",n);
+ document.getElementById("photoResult").innerHTML="¡Elegiste la foto "+n+"! 💗<br>Esta es tu favorita… pero para mí, las tres tienen algo especial porque en todas estás tú. 🥹";
+}
+function finalStart(){
+ modal(`<h2>Una última sorpresa…</h2><p>Antes de continuar, cierra los ojos unos segundos y piensa en nosotros. 💗</p><span class="candle">🕯️</span><span class="flame">🔥</span><p>Cuando estés listo, enciende nuestra lucecita.</p><button class="action" onclick="lightCandle()">Encender la vela ✨</button>`);
 }
 function lightCandle(){
- modal(`<h2>Ahora pasa tu dedo por la pantalla…</h2><p>Como si estuvieras limpiando una ventana empañada, descubre lo que hay detrás. ❤️</p><div id="scratch"><div class="memorygrid" style="height:100%">${[1,2,3,4,5,6].map(n=>`<img src="recuerdo-25-${n}.jpg" onerror="this.src='nosotros.jpg'">`).join("")}</div><div id="fog">Pasa tu dedo por aquí para descubrir nuestros recuerdos 💗</div></div><button class="action" onclick="revealAll()">Descubrir todo</button>`);
- let fog=document.getElementById("fog");
- let clear=(e)=>{
-  if(e.type==="touchmove")e.preventDefault();
-  const p=e.touches?e.touches[0]:e;
-  const r=fog.getBoundingClientRect();
-  const x=p.clientX-r.left,y=p.clientY-r.top;
-  fog.style.background=`radial-gradient(circle 85px at ${x}px ${y}px, transparent 0 70px, rgba(245,245,245,.91) 95px)`;
- };
- fog.addEventListener("mousemove",clear);
- fog.addEventListener("touchmove",clear,{passive:false});
+ modal(`<h2>Ahora limpia la ventana con tu dedo…</h2><p>Descubre nuestros recuerdos. ❤️</p><div id="scratch"><div class="memorygrid">${[1,2,3,4,5,6].map(n=>`<img src="recuerdo-25-${n}.jpg" onerror="this.src='nosotros.jpg'" alt="Recuerdo">`).join("")}</div><canvas id="fogCanvas"></canvas></div><button class="action" onclick="revealAll()">Descubrir todo</button>`);
+ const canvas=document.getElementById("fogCanvas"),ctx=canvas.getContext("2d");
+ const rect=canvas.getBoundingClientRect();
+ canvas.width=rect.width*devicePixelRatio;canvas.height=rect.height*devicePixelRatio;
+ ctx.scale(devicePixelRatio,devicePixelRatio);
+ ctx.fillStyle="rgba(245,245,245,.96)";ctx.fillRect(0,0,rect.width,rect.height);
+ ctx.globalCompositeOperation="destination-out";
+ let drawing=false;
+ function erase(e){
+  const r=canvas.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+  ctx.beginPath();ctx.arc(x,y,43,0,Math.PI*2);ctx.fill();
+ }
+ canvas.addEventListener("pointerdown",e=>{drawing=true;erase(e)});
+ canvas.addEventListener("pointermove",e=>{if(drawing)erase(e)});
+ window.addEventListener("pointerup",()=>drawing=false,{once:false});
 }
 function revealAll(){
- modal(`<div style="font-size:45px">🎄✨❤️✨🎄</div><h2>Nuestra segunda Navidad juntos</h2><div class="memorygrid">${[1,2,3,4,5,6].map(n=>`<img src="recuerdo-25-${n}.jpg" onerror="this.src='nosotros.jpg'">`).join("")}</div><p>Feliz Navidad, Ryan. 💗</p><button class="action" onclick="finalLetter()">Leer mi carta final 💌</button>`);
+ modal(`<h2>Nuestra segunda Navidad juntos</h2><div class="memorygrid">${[1,2,3,4,5,6].map(n=>`<img src="recuerdo-25-${n}.jpg" onerror="this.src='nosotros.jpg'" alt="Recuerdo">`).join("")}</div><p>Un año más de recuerdos y momentos que guardo con cariño. 💗</p><button class="action" onclick="finalLetter()">Leer mi carta final 💌</button>`);
 }
 function finalLetter(){
- modal(`<div style="font-size:55px;animation:pulse 1.5s infinite">🎄💗🕯️💗🎄</div><h2>¡Feliz Navidad, mi Ryan!</h2>
- <p>Hoy quiero desearte una Navidad llena de alegría, tranquilidad, amor y muchísimas razones para sonreír. Espero que esta fecha te recuerde lo especial que eres y lo mucho que mereces cumplir cada uno de tus sueños.
+ modal(`<div style="font-size:45px">🎄💗🕯️💗🎄</div><h2>¡Feliz Navidad, mi Ryan!</h2><div class="letter"><p>Hoy quiero desearte una Navidad llena de alegría, tranquilidad, amor y muchísimas razones para sonreír. Espero que esta fecha te recuerde lo especial que eres y lo mucho que mereces cumplir cada uno de tus sueños.
 
 Esta es nuestra segunda Navidad juntos, y pensar en todo lo que hemos vivido desde que comenzó nuestra historia me llena de emoción. Hemos compartido conversaciones, risas, ocurrencias, momentos bonitos y también experiencias que nos han enseñado a conocernos mejor.
 
@@ -328,25 +412,30 @@ Gracias por formar parte de mi vida y por ser ese chico que, con sus ocurrencias
 
 Y si pudiera pedir un último regalo esta Navidad, no pediría algo que se pueda envolver, ni algo que se pueda comprar. Pediría seguir compartiendo contigo momentos que algún día podamos recordar con muchísimo cariño.
 
-**Porque el último regalo que yo quiero eres tú.**
+<strong>El último regalo que yo quiero eres tú.</strong>
 
-Feliz Navidad, mi mofiaaa. Te quiero muchísimo. ❤️🎄</p>
-<div style="font-size:45px">❤️🎁✨🎄✨🎁❤️</div>`);
- for(let i=0;i<35;i++)heart();
+Feliz Navidad, mi mofiaaa. Te quiero muchísimo. ❤️🎄</p></div><div style="font-size:40px">❤️🎁✨🎄✨🎁❤️</div>`);
 }
-function heart(){
- const h=document.createElement("div");h.className="heart";h.textContent=["💗","❤️","✨","❄️","⭐"][Math.floor(Math.random()*5)];
- h.style.left=Math.random()*100+"vw";h.style.animationDuration=(4+Math.random()*6)+"s";h.style.fontSize=(15+Math.random()*23)+"px";
- document.body.appendChild(h);setTimeout(()=>h.remove(),10000);
+function updateTimer(){
+ let diff=Math.max(0,Date.now()-START.getTime());
+ let sec=Math.floor(diff/1000),days=Math.floor(sec/86400);
+ sec%=86400;let hours=Math.floor(sec/3600);sec%=3600;
+ let minutes=Math.floor(sec/60),seconds=sec%60;
+ document.getElementById("units").innerHTML=[[days,"DÍAS"],[hours,"HORAS"],[minutes,"MINUTOS"],[seconds,"SEGUNDOS"]].map(x=>`<div class="unit"><strong>${String(x[0]).padStart(2,"0")}</strong><small>${x[1]}</small></div>`).join("");
 }
-setInterval(heart,650);
-
+function snow(){
+ const s=document.createElement("span");s.className="snow";s.textContent=["❄","✦","·"][Math.floor(Math.random()*3)];
+ s.style.left=Math.random()*100+"vw";s.style.fontSize=(10+Math.random()*18)+"px";s.style.animationDuration=(6+Math.random()*7)+"s";
+ document.getElementById("snow").appendChild(s);setTimeout(()=>s.remove(),14000);
+}
 for(let d=1;d<=25;d++){
- const b=document.createElement("button");b.className="door";
- b.innerHTML=`<b>${String(d).padStart(2,"0")}</b><span>${d===25?"🕯️":"🎁"}</span><small>${opened.has(d)?"Abierto":"Abrir sorpresa"}</small>`;
+ const b=document.createElement("button"),date=new Date(YEAR,11,d);
+ const available=todayDate>=date;
+ b.className="door";b.disabled=!available;
+ b.innerHTML=`<b>${d}</b><span>${d===25?"🕯️":opened.has(d)?"💗":"🎁"}</span><small>${opened.has(d)?"Abierto":available?"Abrir sorpresa":"Se abre el "+d+" de diciembre"}</small>`;
  b.onclick=()=>openDay(d);document.getElementById("grid").appendChild(b);
 }
-update();
+update();updateTimer();setInterval(updateTimer,1000);setInterval(snow,450);
 </script>
 </body>
 </html>
