@@ -271,17 +271,66 @@ function openDay(d){
 }
 function quiz(){
  const qs=[
- ["¿Dónde nos conocimos?","En un juego de voleibol y béisbol."],
- ["¿Cuándo comenzamos oficialmente?","El 7 de septiembre de 2025."],
- ["¿Qué me hace reír de ti?","Tus ocurrencias y tus bromas."],
- ["¿Qué apodo me dices?","Mi sicaria."],
- ["¿Cómo te digo yo?","Mi mofiaaa."],
- ["¿Qué juego compartimos?","Roblox."],
- ["¿Qué artista me recuerda a nosotros?","Romeo Santos."],
- ["¿Qué lugares quiero conocer contigo?","Nueva York y París."],
- ["¿Qué me gusta de tu personalidad?","Que eres inteligente, sincero y divertido."],
- ["¿Qué recuerdo especial tenemos?","El día que fuimos a comprar mis pestañas."]
+
+function quiz(){
+ const qs=[
+  ["¿Dónde nos conocimos?","En un juego de voleibol y béisbol."],
+  ["¿Cuándo comenzamos oficialmente?","El 7 de septiembre de 2025."],
+  ["¿Qué me hace reír de ti?","Tus ocurrencias y tus bromas."],
+  ["¿Qué apodo me dices?","Mi sicaria."],
+  ["¿Cómo te digo yo?","Mi mofiaaa."],
+  ["¿Qué juego compartimos?","Roblox."],
+  ["¿Qué artista me recuerda a nosotros?","Romeo Santos."],
+  ["¿Qué lugares quiero conocer contigo?","Nueva York y París."],
+  ["¿Qué me gusta de tu personalidad?","Que eres inteligente, sincero y divertido."],
+  ["¿Qué recuerdo especial tenemos?","El día que fuimos a comprar mis pestañas."]
  ];
+
+ let i=0;
+ let respuestas=[];
+
+ function mostrarPregunta(){
+  if(i>=qs.length){
+   modal(`
+    <h2>¡Terminaste! 💗</h2>
+    <p>¡Completaste las 10 preguntas de nuestra historia!</p>
+    <p>Espero que hayas disfrutado recordando nuestros momentos. 🥹</p>
+   `);
+   return;
+  }
+
+  modal(`
+   <h2>¿Cuánto sabes de nosotros?</h2>
+   <p>Pregunta ${i+1} de 10</p>
+   <div class="progress">
+    <i style="width:${(i+1)*10}%"></i>
+   </div>
+   <p><strong>${qs[i][0]}</strong></p>
+   <input id="answer" type="text" placeholder="Escribe tu respuesta">
+   <p id="answerReveal" class="hidden"></p>
+   <button class="action" onclick="revelarRespuesta()">Ver respuesta</button>
+   <button class="action" onclick="siguientePregunta()">Siguiente →</button>
+  `);
+ }
+
+ window.revelarRespuesta=function(){
+  const campo=document.getElementById("answer");
+  const revelacion=document.getElementById("answerReveal");
+  if(!campo||!revelacion)return;
+  revelacion.textContent="Respuesta: "+qs[i][1];
+  revelacion.classList.remove("hidden");
+ };
+
+ window.siguientePregunta=function(){
+  const campo=document.getElementById("answer");
+  respuestas.push(campo?campo.value:"");
+  i++;
+  mostrarPregunta();
+ };
+
+ mostrarPregunta();
+}
+
  let i=0;
  function show(){
   if(i>=qs.length){modal(`<h2>¡Terminaste! 💗</h2><p>Espero que hayas recordado muchos momentos de nuestra historia.</p>`);return}
