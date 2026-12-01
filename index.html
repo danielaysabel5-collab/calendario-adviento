@@ -4,534 +4,349 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Nuestra Navidad ❤️</title>
-
+<title>Para mi Ryan 💗</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&family=Pacifico&display=swap');
-
+:root{--vino:#650d2b;--rosa:#f5b7c9;--dorado:#e8c477;--crema:#fff7ed}
 *{box-sizing:border-box}
-
-body{
- margin:0;
- font-family:Nunito,Arial,sans-serif;
- color:#512b36;
- background:linear-gradient(135deg,#fff5ed,#f4dadd);
- min-height:100vh;
-}
-
-.screen{
- min-height:100vh;
- padding:25px 15px;
- display:flex;
- align-items:center;
- justify-content:center;
-}
-
-.cover,.calendar-shell{
- width:min(900px,100%);
- background:#fff9f0;
- border:2px solid #e9c477;
- border-radius:25px;
- padding:30px 20px;
- text-align:center;
- box-shadow:0 10px 35px #69263b25;
-}
-
-h1,h2{
- font-family:Pacifico,cursive;
- color:#68152f;
-}
-
-h1{font-size:clamp(35px,7vw,55px)}
-h2{font-size:clamp(30px,6vw,43px)}
-
-.subtitle{
- line-height:1.7;
- max-width:600px;
- margin:auto;
-}
-
-.photo-row{
- display:flex;
- align-items:center;
- justify-content:center;
- gap:15px;
- margin:25px auto;
-}
-
-.child-photo{
- width:clamp(85px,18vw,145px);
- height:clamp(110px,22vw,170px);
- object-fit:cover;
- border:5px solid white;
- border-radius:18px;
- box-shadow:0 5px 15px #0002;
- animation:float 3s infinite ease-in-out;
-}
-
-@keyframes float{
- 50%{transform:translateY(-8px)}
-}
-
-.heart-wrap{
- width:clamp(145px,30vw,220px);
- aspect-ratio:1;
- animation:heartbeat 2s infinite;
- filter:drop-shadow(0 7px 10px #74253b55);
-}
-
-.heart-wrap img{
- width:100%;
- height:100%;
- object-fit:cover;
- clip-path:polygon(
- 50% 94%,12% 61%,3% 42%,5% 25%,
- 17% 12%,33% 10%,50% 25%,
- 67% 10%,83% 12%,95% 25%,
- 97% 42%,88% 61%
- );
-}
-
-@keyframes heartbeat{
- 50%{transform:scale(1.04)}
-}
-
-.timer-title{
- color:#68152f;
- font-weight:800;
- margin:15px 0;
-}
-
-.timer{
- display:flex;
- justify-content:center;
- flex-wrap:wrap;
- gap:8px;
- margin-bottom:25px;
-}
-
-.time-unit{
- background:white;
- border:1px solid #edcfbd;
- border-radius:12px;
- padding:10px;
- min-width:65px;
-}
-
-.time-unit strong{
- display:block;
- font-size:22px;
- color:#68152f;
-}
-
-.time-unit span{
- font-size:10px;
- text-transform:uppercase;
-}
-
-.main-btn,.close{
- border:0;
- border-radius:30px;
- padding:14px 25px;
- color:white;
- font-weight:800;
- background:linear-gradient(135deg,#751a3b,#c45170);
- cursor:pointer;
-}
-
-#calendarScreen{display:none}
-
-.grid{
- display:grid;
- grid-template-columns:repeat(4,minmax(0,1fr));
- gap:12px;
- margin:25px auto;
- max-width:750px;
-}
-
-.door{
- min-height:105px;
- border:1px solid #e5c58f;
- border-radius:15px;
- background:linear-gradient(145deg,#fffdf7,#f2dfca);
- color:#68152f;
- display:flex;
- flex-direction:column;
- align-items:center;
- justify-content:center;
- gap:5px;
- cursor:pointer;
-}
-
-.door strong{font-size:30px}
-.door span{font-size:12px}
-
-.door.opened{
- background:linear-gradient(145deg,#f9dce3,#f0bdca);
-}
-
-.door:disabled{
- cursor:not-allowed;
- opacity:.7;
-}
-
-.notice{
- font-size:13px;
- color:#94616a;
-}
-
-.back{
- margin-top:10px;
- background:transparent;
- color:#68152f;
- border:1px solid #d7a7ad;
- border-radius:25px;
- padding:10px 18px;
- cursor:pointer;
-}
-
-.modal{
- display:none;
- position:fixed;
- inset:0;
- background:#2b101bdc;
- z-index:10;
- align-items:center;
- justify-content:center;
- padding:18px;
-}
-
-.modal.show{display:flex}
-
-.modal-card{
- width:min(440px,100%);
- background:#fff8ef;
- border:2px solid #e9c477;
- border-radius:23px;
- padding:28px 22px;
- text-align:center;
-}
-
-.modal-card .emoji{font-size:45px}
-.modal-card h3{
- font:28px Pacifico,cursive;
- color:#68152f;
-}
-.modal-card p{line-height:1.7}
-
-.snow{
- position:fixed;
- inset:0;
- pointer-events:none;
- overflow:hidden;
- z-index:8;
-}
-
-.snow i{
- position:absolute;
- top:-20px;
- color:white;
- font-style:normal;
- animation:fall linear infinite;
-}
-
-@keyframes fall{
- to{transform:translateY(110vh) rotate(360deg)}
-}
-
-@media(max-width:600px){
- .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
- .photo-row{gap:7px}
- .child-photo{border-width:3px}
-}
-
-@media(max-width:370px){
- .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-}
+body{margin:0;background:linear-gradient(145deg,#39091e,#791b3d,#260716);color:var(--crema);font-family:Georgia,serif;min-height:100vh;overflow-x:hidden}
+button{cursor:pointer;font:inherit}
+#cover{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:25px;background:radial-gradient(circle,#a33b60,#39091e 70%)}
+#cover h1{font-size:clamp(36px,8vw,68px);color:#ffe0e9;text-shadow:0 0 25px #ff9dbd;animation:pulse 2s infinite}
+#cover p{font-size:19px}
+.gold{color:var(--dorado)}
+.mainbtn,.action{border:1px solid var(--dorado);background:linear-gradient(120deg,#8c1741,#c34d75);color:white;padding:13px 24px;border-radius:30px;margin:8px;box-shadow:0 0 18px #ff9cbd66}
+#calendarPage{display:none;max-width:1050px;margin:auto;padding:24px}
+header{text-align:center;padding:20px}
+header h1{color:#ffd5e2;font-size:clamp(30px,6vw,48px)}
+.counter{color:#f8d8e3;text-align:center;margin:15px}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:13px}
+.door{min-height:115px;border:1px solid var(--dorado);border-radius:16px;background:linear-gradient(145deg,#a62c55,#4d0b27);color:white;box-shadow:0 5px 20px #0005;transition:.3s}
+.door:hover{transform:translateY(-5px) scale(1.03);box-shadow:0 0 22px #ffb7ce}
+.door b{display:block;font-size:29px;color:#ffe0a4}
+.door span{display:block;font-size:25px;margin:8px}
+.door small{font-size:12px}
+#modal{display:none;position:fixed;inset:0;z-index:5;background:#16040deF;overflow:auto;padding:18px;align-items:center;justify-content:center}
+#modal.show{display:flex}
+.panel{position:relative;background:linear-gradient(145deg,#fff4ed,#f9dce5);color:#56142b;border:2px solid var(--dorado);border-radius:22px;padding:25px;width:min(760px,100%);max-height:92vh;overflow:auto;text-align:center;box-shadow:0 0 45px #ffabc8}
+.panel h2{font-size:clamp(25px,5vw,38px);color:#8b1d43}
+.panel p{font:17px/1.8 Arial,sans-serif;white-space:pre-line}
+.panel img{max-width:100%;max-height:340px;object-fit:cover;border-radius:15px;margin:10px}
+.close{position:sticky;bottom:0;background:#771638;color:white;border:0;border-radius:25px;padding:11px 22px;margin-top:18px}
+.heart{position:fixed;pointer-events:none;z-index:8;animation:fall 7s linear infinite;opacity:.8}
+@keyframes fall{from{transform:translateY(-10vh) rotate(0)}to{transform:translateY(110vh) rotate(360deg)}}
+@keyframes pulse{50%{transform:scale(1.04);text-shadow:0 0 35px #ff9dbd}}
+@keyframes flicker{0%,100%{transform:scale(1) rotate(-3deg);opacity:1}50%{transform:scale(.86) rotate(4deg);opacity:.75}}
+@keyframes glow{50%{box-shadow:0 0 50px #ffbb50}}
+textarea,input{width:100%;padding:12px;border:1px solid #c77b91;border-radius:12px;margin:8px 0;font:16px Arial}
+.option{display:block;width:100%;padding:13px;margin:8px 0;border:1px solid #b75b78;border-radius:12px;background:#fff;color:#681c37}
+.option.selected{background:#f5c4d4;border:2px solid #8d1e45}
+.progress{height:9px;background:#eac5d1;border-radius:20px;overflow:hidden;margin:15px 0}
+.progress i{display:block;height:100%;width:0;background:#a52c55}
+#scratch{position:relative;min-height:360px;border-radius:18px;overflow:hidden;background:#32101f;touch-action:pan-y}
+#scratch img{width:100%;height:360px;object-fit:cover;filter:blur(0)}
+#fog{position:absolute;inset:0;background:rgba(245,245,245,.91);backdrop-filter:blur(18px);display:flex;align-items:center;justify-content:center;color:#67213c;font:bold 22px Arial;text-align:center;padding:20px;touch-action:none}
+.candle{font-size:90px;display:block;animation:pulse 2s infinite}
+.flame{display:block;color:#ffad36;font-size:43px;animation:flicker .7s infinite;filter:drop-shadow(0 0 18px orange)}
+.memorygrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.memorygrid img{width:100%;height:150px;object-fit:cover;border-radius:12px}
+.envelope{font-size:55px;background:#f5d5df;border:1px solid #b66a80;border-radius:14px;padding:15px;margin:8px}
+footer{text-align:center;padding:25px;color:#f5cada}
+@media(max-width:650px){.grid{grid-template-columns:repeat(3,1fr);gap:8px}.door{min-height:100px}.memorygrid{grid-template-columns:repeat(2,1fr)}}
 </style>
 </head>
-
 <body>
 
-<div class="snow" id="snow"></div>
+<div id="cover">
+  <div style="font-size:55px">🎄✨💗✨🎄</div>
+  <h1># Mofiaaa ryaaaann 💕</h1>
+  <p>Preparé 25 sorpresas para ti...</p>
+  <p class="gold">Una por cada día, con mucho cariño.</p>
+  <button class="mainbtn" onclick="enterCalendar()">Abrir nuestro calendario 💌</button>
+</div>
 
-<!-- PORTADA -->
-<section class="screen" id="coverScreen">
- <main class="cover">
+<div id="calendarPage">
+<header>
+  <div style="font-size:35px">❄️🎄💗🎄❄️</div>
+  <h1>Nuestro calendario de Adviento</h1>
+  <p>25 días, muchos recuerdos y una historia muy nuestra.</p>
+</header>
+<div class="counter"><span id="count">0</span> de 25 sorpresas descubiertas</div>
+<div class="progress"><i id="bar"></i></div>
+<section class="grid" id="grid"></section>
+<footer>Hecho especialmente para mi mofiaaa. 💗</footer>
+</div>
 
-  <p>🎄 UNA NAVIDAD LLENA DE RECUERDOS 🎄</p>
-
-  <h1>Para mi novio lindo ❤️</h1>
-
-  <p class="subtitle">
-   Preparé este pequeño calendario para ti.
-   Cada día encontrarás un detallito que hice pensando en ti.
-   Espero que te guste tanto como a mí me gustó prepararlo.
-  </p>
-
-  <div class="photo-row">
-   <img class="child-photo"
-        src="yo-pequena.webp"
-        alt="Mi foto de pequeña">
-
-   <div class="heart-wrap">
-    <img src="nosotros.jpg" alt="Nuestra foto juntos">
-   </div>
-
-   <img class="child-photo"
-        src="el-pequeno.webp"
-        alt="Tu foto de pequeño">
-  </div>
-
-  <div class="timer-title">
-   Desde que comenzó nuestra historia 💗
-  </div>
-
-  <div class="timer">
-   <div class="time-unit">
-    <strong id="years">0</strong><span>Años</span>
-   </div>
-   <div class="time-unit">
-    <strong id="months">0</strong><span>Meses</span>
-   </div>
-   <div class="time-unit">
-    <strong id="days">0</strong><span>Días</span>
-   </div>
-   <div class="time-unit">
-    <strong id="hours">0</strong><span>Horas</span>
-   </div>
-   <div class="time-unit">
-    <strong id="minutes">0</strong><span>Minutos</span>
-   </div>
-   <div class="time-unit">
-    <strong id="seconds">0</strong><span>Segundos</span>
-   </div>
-  </div>
-
-  <button class="main-btn" onclick="showCalendar()">
-   Abrir mis regalos 🎁
-  </button>
-
- </main>
-</section>
-
-<!-- CALENDARIO -->
-<section class="screen" id="calendarScreen">
- <main class="calendar-shell">
-
-  <p>🎄 DEL 1 AL 24 DE DICIEMBRE 🎄</p>
-  <h2>Nuestro calendario</h2>
-
-  <p>
-   Abre una sorpresa cada día.
-   Los números están mezclados, pero cada regalo corresponde
-   a su fecha. ❤️
-  </p>
-
-  <div class="grid" id="grid"></div>
-
-  <p class="notice" id="notice"></p>
-
-  <button class="back" onclick="goHome()">
-   Volver a la portada
-  </button>
-
- </main>
-</section>
-
-<!-- VENTANA DE REGALOS -->
-<div class="modal" id="modal">
- <div class="modal-card">
-
-  <div class="emoji" id="modalEmoji">💌</div>
-  <p id="modalDay"></p>
-  <h3 id="modalTitle"></h3>
-  <p id="modalText"></p>
-
-  <button class="close" onclick="closeModal()">
-   Cerrar ❤️
-  </button>
-
+<div id="modal">
+ <div class="panel">
+  <div id="content"></div>
+  <button class="close" onclick="closeModal()">Volver al calendario ❤️</button>
  </div>
 </div>
 
 <script>
+const photoCouple="nosotros.jpg";
+const photoMe="yo-pequena.webp";
+const photoRyan="el-pequeno.webp";
 
-// LOS 24 REGALOS
-const sorpresas = [
- ["💌","Un mensajito para ti","Quiero que sepas que eres una persona muy especial para mí. Gracias por formar parte de mis días."],
- ["🎁","Un abrazo pendiente","Este regalo es un abrazo enorme que te debo y que espero darte cuando nos veamos."],
- ["⭐","Lo que más me gusta de ti","Me gusta tu forma de ser, tus ocurrencias y la manera en que puedes alegrarme el día."],
- ["📸","Un recuerdo bonito","Hoy quiero que recordemos uno de nuestros momentos favoritos y que guardemos muchos más."],
- ["❤️","Gracias por estar","Gracias por cada conversación, cada risa y cada pequeño detalle que compartimos."],
- ["🎶","Nuestra canción","Hoy elige una canción que te recuerde a nosotros y escúchala pensando en este regalito."],
- ["🍫","Vale por un dulce","Este vale se puede cambiar por tu dulce o merienda favorita cuando nos veamos."],
- ["💬","Una razón para sonreír","Espero que hoy tengas un día bonito. Nunca olvides lo mucho que vales."],
- ["🌹","Un cumplido","Tienes una forma muy tuya de hacer que los momentos sencillos sean especiales."],
- ["🎬","Noche de película","Tenemos pendiente elegir una película y disfrutarla juntos."],
- ["🧸","Un detalle pequeño","No hace falta un regalo enorme para demostrar cariño. A veces los detalles más pequeños son los más bonitos."],
- ["💗","Mi deseo para ti","Deseo que nunca te falten motivos para sonreír y personas que te quieran de verdad."],
- ["📖","Nuestra historia","Nuestra historia todavía tiene muchas páginas por escribir. Ojalá estén llenas de recuerdos bonitos."],
- ["🎮","Tú eliges","Hoy tú eliges qué juego o actividad hacemos cuando tengamos un ratito libre."],
- ["🌟","Algo que admiro","Admiro tus cualidades y me alegra poder conocerte cada día un poquito más."],
- ["💌","Una promesa","Prometo seguir cuidando los pequeños detalles y valorar los momentos que compartimos."],
- ["🍿","Plan especial","Vale por una tarde de películas, risas y algo rico para comer."],
- ["🫶","Un gracias enorme","Gracias por hacerme sentir acompañada y por todos esos momentos que me sacan una sonrisa."],
- ["🎀","Sorpresa pendiente","Tengo un detallito preparado para ti. ¡Tendrás que esperar a que nos veamos!"],
- ["🌈","Un día bonito","Ojalá hoy te pase algo que te haga muy feliz. Te mereces cosas buenas."],
- ["💞","Lo especial de nosotros","Me gusta que tengamos recuerdos y bromas que son solamente nuestros."],
- ["🎄","Ya casi es Navidad","La Navidad es más bonita cuando podemos compartir ilusión con las personas que queremos."],
- ["🥰","Un pensamiento","Aunque estemos ocupados, siempre hay un ratito del día en el que me acuerdo de ti."],
- ["🎅","¡Feliz Navidad!","Llegaste al último regalo. Gracias por acompañarme en esta pequeña cuenta atrás. ¡Te deseo una Navidad preciosa! ❤️"]
-];
+/* Añade aquí tus propias fotos con estos nombres:
+   foto-23-1.jpg, foto-23-2.jpg, foto-23-3.jpg
+   recuerdo-25-1.jpg, recuerdo-25-2.jpg, etc.
+*/
 
-// ORDEN MEZCLADO DE LOS NÚMEROS
-const ordenDias = [
- 1,7,3,12,5,20,2,15,
- 9,4,18,6,22,10,14,8,
- 21,11,17,13,23,16,19,24
-];
+const stories = {
+1:["Así comenzó todo",`Quién iba a imaginar que una tarde cualquiera, entre un juego de béisbol y uno de voleibol, comenzaría una historia tan bonita.
 
-// ENTRAR AL CALENDARIO
-function showCalendar(){
- document.getElementById("coverScreen").style.display="none";
- document.getElementById("calendarScreen").style.display="flex";
- renderDays();
+Todo empezó mientras yo jugaba voleibol. Allí apareciste tú y nos cruzamos las miradas. Después Instagram hizo lo suyo y apareciste entre mis sugerencias. Pensé: «¡Pero si ese es el niño del juego pasado!».
+
+Una amiga intentaba buscarme novio y le señalé tu perfil: «¿Qué tal ese?». Me animé a escribirte, comenzamos a hablar y poco a poco nació algo muy especial.
+
+El 7 de septiembre de 2025 comenzó oficialmente nuestra historia.
+
+Quién iba a imaginar que una tarde cualquiera terminaría convirtiéndose en una de mis historias favoritas. 💕`],
+2:["La persona que descubrí en ti",`Al principio me llamaba la atención esa apariencia de chico malo que intentabas mostrar. Pero detrás de ella fui descubriendo a alguien diferente.
+
+Eres sincero, inteligente y tienes un corazón bonito. Me enamoré de conocerte, de descubrirte y de darme cuenta de que detrás de esa actitud había alguien muy especial.
+
+Gracias por dejarme conocer esa parte de ti que tanto me gusta. 💗`],
+3:["Mi sonrisa favorita",`Una de las cosas que más me gustan de ti es lo chistoso que eres. Siempre encuentras la manera de hacerme reír, incluso cuando no estoy teniendo el mejor día.
+
+Me encantan tus bromas, tus ocurrencias y esa forma tan tuya de sacarme una sonrisa.
+
+Nunca pierdas esa forma tan especial de hacerme reír. 💕`],
+4:["Un día que valió la pena esperar",`Uno de mis recuerdos favoritos es aquel día en que fuimos juntos a una tienda y me compraste unas pestañas.
+
+Estaba tan emocionada de estar contigo. Caminamos muchísimo y, cuando llegamos a mi casa, pudimos hablar, compartir abrazos y disfrutar de esa cercanía que tanto habíamos esperado.
+
+Aunque tuvimos que esperar bastante, cada segundo valió la pena.
+
+Hay momentos que, por más que tarden en llegar, valen toda la espera. 💕`],
+5:["Tus ocurrencias, tan tuyas",`Me encantan esos momentos en los que, de repente, empiezas a llamarme, te pones a cantar o haces cualquier ocurrencia.
+
+También están tus momentos dramáticos, cuando dices que Ryan realmente me ama o que Ryan realmente me sueña, hablando de ti mismo en tercera persona. 😂
+
+Nunca dejes de ser ese Ryan tan divertido, dramático y auténtico. 💗`],
+6:["Gracias por no rendirte conmigo",`Gracias por tu paciencia y por las veces que has sabido perdonar mis errores.
+
+Sé que no siempre he hecho las cosas bien, pero valoro muchísimo que hayamos podido superar momentos difíciles y seguir construyendo algo bonito.
+
+Gracias por tu amor, por tu comprensión y por darme la oportunidad de seguir aprendiendo a quererte mejor.
+
+No doy por sentado que sigas aquí. Gracias por elegirnos. 💕`],
+7:["Un abrazo y se le pasa todo",`Hay algo de ti que me parece demasiado tierno: esa manera tan tuya de reaccionar cuando estamos juntos.
+
+A veces intentas darme un beso y yo te digo que no, entonces pones esa carita de tristeza que me da tanta risa. 😂
+
+Pero lo que más me gusta es que, cuando te doy un abrazo, parece que todo cambia.
+
+A veces no necesitas muchas palabras; basta con un abrazo para que todo esté bien. 💕`],
+9:["Nuestros apodos",`Tú me dices «mi sicaria», y yo te digo «mi mofiaaa». 😂
+
+También está el recuerdo de cuando te decía «mi sirenita», por aquella serie que tanto te encantaba.
+
+Son pequeñas cosas que quizás nadie más entiende de la misma manera, pero que forman parte de nuestra historia.
+
+Mi sicaria, mi mofiaaa y todas esas ocurrencias que solamente nosotros entendemos. 💕`],
+10:["Tres cosas que te hacen especial",`Si tuviera que describirte con tres cualidades, elegiría estas: brillante, inteligente y carismático.
+
+Me encanta que tengas tu propia personalidad, que seas tan divertido y que siempre tengas alguna ocurrencia preparada.
+
+Nunca dudes de lo increíble que eres. 💗`],
+11:["Un mundo por conocer contigo",`Sueño con viajar a Estados Unidos, especialmente a Nueva York, y también conocer lugares de Europa como París.
+
+Pero hay algo que tengo todavía más claro: me encantaría vivir esas experiencias contigo.
+
+No se trata solamente de conocer lugares bonitos. También quiero tener recuerdos bonitos contigo en cada uno de ellos. 💕`],
+12:["Nuestra conexión musical",`Si hay un artista que me recuerda a nosotros, es Romeo Santos.
+
+No sabría elegir una sola canción, porque siento que cualquiera de sus canciones puede traerme algún pensamiento o recuerdo relacionado contigo.
+
+Quizás no tengamos una canción que nos represente por completo, pero sí tenemos un artista que nos recuerda esa conexión tan nuestra. 🎶💕`],
+15:["Nuestra city ideal",`Si hay algo que nunca me cansaría de repetir contigo, es jugar Roblox.
+
+Nuestra city se ha convertido en uno de esos pequeños espacios donde podemos divertirnos, hacer nuestras locuras y compartir momentos juntos.
+
+Y aunque siempre te gano, tú sabes perfectamente que estás jugando con los mejores. JAJAJA. 😂
+
+Y yo siendo la mejor jugadora, obviamente. 🏆💕`],
+18:["Si alguna vez dudas de lo mucho que te quiero",`Quiero que sepas que eres una persona muy importante para mí y que tenerte en mi vida es algo que valoro muchísimo.
+
+Sé que no somos perfectos, que podemos equivocarnos o tener días en los que no nos entendamos. Pero eso no significa que lo bonito que hemos construido deje de importar.
+
+No tienes que ser perfecto para que te quiera. Me gusta conocerte tal y como eres, verte crecer y descubrir nuevas partes de ti.
+
+No te prometo una historia perfecta, pero sí deseo que sigamos construyendo una que nos haga felices a los dos. 💗`],
+24:["Un último regalo antes de Navidad",`Gracias por cada conversación, cada risa, cada abrazo y cada recuerdo que hemos creado.
+
+Gracias por formar parte de mis días y por permitirme conocerte cada vez un poquito más.
+
+No todo ha sido perfecto, pero cada experiencia nos ha enseñado algo. Espero que sigamos creciendo, aprendiendo y disfrutando de todos esos pequeños momentos que hacen especial nuestra historia.
+
+Este calendario está lleno de detalles, pero ninguno puede expresar por completo lo mucho que significas para mí.
+
+Gracias por ser parte de mi vida. Te quiero muchísimo. 💗`]
+};
+
+let opened=new Set(JSON.parse(localStorage.getItem("ryan-opened")||"[]"));
+function enterCalendar(){
+ document.getElementById("cover").style.display="none";
+ document.getElementById("calendarPage").style.display="block";
 }
-
-// VOLVER A LA PORTADA
-function goHome(){
- document.getElementById("calendarScreen").style.display="none";
- document.getElementById("coverScreen").style.display="flex";
+function update(){
+ document.getElementById("count").textContent=opened.size;
+ document.getElementById("bar").style.width=(opened.size/25*100)+"%";
 }
-
-// MOSTRAR LOS DÍAS
-function renderDays(){
-
- const grid=document.getElementById("grid");
- const notice=document.getElementById("notice");
-
- grid.innerHTML="";
-
- const now=new Date();
- const isDecember=now.getMonth()===11;
- const today=isDecember?now.getDate():0;
- const available=Math.min(today,24);
-
- if(!isDecember){
-  notice.textContent="🎄 Las sorpresas se abrirán del 1 al 24 de diciembre.";
- }else if(today>=24){
-  notice.textContent="🎁 ¡Ya puedes descubrir los 24 regalos!";
- }else{
-  notice.textContent="✨ Ya tienes "+available+" sorpresa(s) disponible(s). ¡Vuelve mañana!";
- }
-
- ordenDias.forEach(day=>{
-
-  const index=day-1;
-  const unlocked=isDecember && day<=available;
-
-  const button=document.createElement("button");
-
-  button.type="button";
-  button.className="door"+(unlocked?" opened":"");
-  button.disabled=!unlocked;
-
-  button.innerHTML=
-   "<strong>"+day+"</strong><span>"+
-   (unlocked?"🎁 Abrir":"🔒 Cerrado")+
-   "</span>";
-
-  if(unlocked){
-   button.addEventListener("click",()=>openGift(index));
-  }
-
-  grid.appendChild(button);
- });
-}
-
-// ABRIR UN REGALO
-function openGift(index){
-
- const gift=sorpresas[index];
-
- document.getElementById("modalEmoji").textContent=gift[0];
- document.getElementById("modalTitle").textContent=gift[1];
- document.getElementById("modalText").textContent=gift[2];
- document.getElementById("modalDay").textContent=
-  "Día "+(index+1)+" de diciembre";
-
+function modal(html){
+ document.getElementById("content").innerHTML=html;
  document.getElementById("modal").classList.add("show");
 }
-
-// CERRAR REGALO
-function closeModal(){
- document.getElementById("modal").classList.remove("show");
+function closeModal(){document.getElementById("modal").classList.remove("show")}
+function textDay(day){
+ const [title,body]=stories[day];
+ modal(`<div style="font-size:45px">💗</div><h2>Día ${day}: ${title}</h2><p>${body}</p>${day===1?`<img src="${photoCouple}" alt="Nosotros">`:day===2?`<img src="${photoRyan}" alt="Ryan">`:""}`);
 }
-
-// CONTADOR DESDE EL 7 DE SEPTIEMBRE DE 2025
-function updateTimer(){
-
- const start=new Date(2025,8,7,0,0,0);
- const now=new Date();
-
- let years=now.getFullYear()-start.getFullYear();
- let months=now.getMonth()-start.getMonth();
- let days=now.getDate()-start.getDate();
-
- if(days<0){
-  months--;
-  days+=new Date(now.getFullYear(),now.getMonth(),0).getDate();
+function openDay(day){
+ opened.add(day);localStorage.setItem("ryan-opened",JSON.stringify([...opened]));update();
+ if(stories[day])return textDay(day);
+ if(day===8)return quiz();
+ if(day===13)return sliderGame();
+ if(day===14)return smellGame();
+ if(day===16)return selfieGame();
+ if(day===17)return futureGame();
+ if(day===19)return bucketGame();
+ if(day===20)return envelopes();
+ if(day===21)return reasonsGame();
+ if(day===22)return dreamsGame();
+ if(day===23)return photoGame();
+ if(day===25)return christmasFinal();
+}
+function quiz(){
+ let qs=[
+ ["¿Dónde nos conocimos?","En un juego de voleibol y béisbol."],
+ ["¿En qué fecha comenzamos oficialmente?","El 7 de septiembre de 2025."],
+ ["¿Qué me hace reír de ti?","Tus ocurrencias y tus bromas."],
+ ["¿Qué apodo me dices?","Mi sicaria."],
+ ["¿Cómo te digo yo?","Mi mofiaaa."],
+ ["¿Qué juego compartimos?","Roblox."],
+ ["¿Qué artista me recuerda a nosotros?","Romeo Santos."],
+ ["¿Qué lugar quiero conocer contigo?","Nueva York y París."],
+ ["¿Qué me gusta de tu personalidad?","Que eres inteligente, sincero y divertido."],
+ ["¿Qué recuerdo especial tenemos?","El día que fuimos a comprar mis pestañas."]
+ ];
+ let i=0;
+ function show(){
+  if(i===qs.length){modal(`<h2>¡Terminaste! 💗</h2><p>Espero que hayas recordado muchos momentos de nuestra historia.</p>`);return}
+  modal(`<h2>Pregunta ${i+1} de 10</h2><p>${qs[i][0]}</p><input id="answer" placeholder="Escribe tu respuesta..."><button class="action" onclick="document.getElementById('answer').value='${qs[i][1].replace(/'/g,"")}';">Ver respuesta</button><button class="action" onclick="i++;show()">Siguiente</button><p><small>Respuesta esperada: ${qs[i][1]}</small></p>`);
  }
-
- if(months<0){
-  years--;
-  months+=12;
- }
-
- const elapsed=Math.max(0,now-start);
-
- const hours=Math.floor(elapsed/3600000)%24;
- const minutes=Math.floor(elapsed/60000)%60;
- const seconds=Math.floor(elapsed/1000)%60;
-
- document.getElementById("years").textContent=years;
- document.getElementById("months").textContent=months;
- document.getElementById("days").textContent=days;
- document.getElementById("hours").textContent=hours;
- document.getElementById("minutes").textContent=minutes;
- document.getElementById("seconds").textContent=seconds;
+ show();
 }
-
-updateTimer();
-setInterval(updateTimer,1000);
-
-// NIEVE
-const snow=document.getElementById("snow");
-
-for(let i=0;i<35;i++){
-
- const flake=document.createElement("i");
-
- flake.textContent="❄";
- flake.style.left=Math.random()*100+"%";
- flake.style.fontSize=(9+Math.random()*13)+"px";
- flake.style.animationDuration=(7+Math.random()*9)+"s";
- flake.style.animationDelay=(-Math.random()*12)+"s";
-
- snow.appendChild(flake);
+function sliderGame(){
+ modal(`<h2>¿Cuánto me haces reír?</h2><p>Elige qué porcentaje de tus sonrisas crees que consigues sacar.</p><input id="percent" type="range" min="0" max="100" value="50" oninput="document.getElementById('number').textContent=this.value+'%'"><h2 id="number">50%</h2><button class="action" onclick="modal('<h2>¡100%! 😂💕</h2><p>Porque contigo siempre termino riéndome, incluso de tus ocurrencias más tontas.</p>')">Enviar respuesta</button>`);
 }
+function smellGame(){
+ modal(`<h2>¿A qué huelo? 🌸</h2><p>Cierra los ojos un momento e imagina que estoy cerca. Ahora elige lo que recuerdas.</p>${["🌸 A flores","🍓 A fresitas","🍦 A vainilla","🍬 A dulce","💗 A algo que no se puede olvidar"].map(x=>`<button class="option" onclick="saveChoice('Día 14', '${x}')">${x}</button>`).join("")}`);
+}
+function saveChoice(key,value){
+ localStorage.setItem(key,value);
+ modal(`<h2>¡Respuesta guardada! 💗</h2><p>Tu elección fue: ${value}</p>`);
+}
+function selfieGame(){
+ modal(`<h2>¡Quiero verte! 📸</h2><p>Llegaste hasta aquí, pero todavía me debes algo… Quiero una selfie tuya ahora mismo. No vale hacer trampa. 😂💕</p><input type="file" accept="image/*" capture="user" onchange="previewSelfie(event)"><div id="selfiePreview"></div>`);
+}
+function previewSelfie(e){
+ const f=e.target.files[0];if(!f)return;
+ const u=URL.createObjectURL(f);
+ document.getElementById("selfiePreview").innerHTML=`<img src="${u}"><p>¡Selfie lista! Guárdala y envíamela. 💗</p>`;
+}
+function futureGame(){
+ const questions=["¿Qué te gustaría que nunca cambiara entre nosotros?","¿Qué crees que deberíamos mejorar como pareja?","¿Cómo imaginas nuestra relación dentro de cinco años?","¿Qué harías si algún día sentimos que perdemos nuestra conexión?","¿Qué promesa te gustaría que nos hiciéramos para el futuro?"];
+ modal(`<h2>¿Y nosotros en el futuro? 💗</h2><p>Responde estas preguntas con sinceridad.</p>${questions.map((q,i)=>`<p><b>${i+1}. ${q}</b></p><textarea placeholder="Tu respuesta..."></textarea>`).join("")}<button class="action" onclick="saveChoice('Día 17','Respuestas completadas')">Terminar</button><p>No sé qué nos espera más adelante, pero espero que los dos sigamos eligiéndonos, aprendiendo y mejorando. 💗</p>`);
+}
+function bucketGame(){
+ let items=["Tener una cita especial","Tomarnos muchas fotos juntos","Pasar una Navidad juntos","Conocer un lugar nuevo","Celebrar muchos aniversarios","Crear recuerdos que nunca olvidemos"];
+ modal(`<h2>Las cosas que todavía quiero vivir contigo 💕</h2><p>Marca las experiencias que también quieres vivir.</p>${items.map(x=>`<label style="display:block;text-align:left;margin:12px"><input type="checkbox"> ${x}</label>`).join("")}<p>Todavía nos quedan muchísimas cosas bonitas por vivir. Y espero que podamos cumplirlas juntos, poquito a poquito.</p>`);
+}
+function envelopes(){
+ let items=[["Cuando estés triste","Ojalá pudiera recordarte ahora mismo lo importante que eres. No tienes que poder con todo siempre. 💗"],["Cuando me extrañes","Piensa en uno de nuestros recuerdos bonitos. Yo también guardo muchos momentos contigo."],["Cuando tengas un mal día","Un día difícil no significa una vida difícil. Mañana puede ser mejor. Te mando todo mi cariño."],["Cuando necesites reírte","Recuerda que eres mi mofiaaa dramático. 😂"],["Cuando quieras recordar cuánto te quiero","Eres una persona muy especial para mí. Nunca lo olvides. 💕"]];
+ modal(`<h2>Abre una sorpresa cuando… 💌</h2>${items.map((x,i)=>`<button class="option" onclick="modal('<h2>${x[0]}</h2><p>${x[1]}</p>')">💌 ${x[0]}</button>`).join("")}`);
+}
+const reasons=[
+"Tu forma de hacerme reír","Tu inteligencia","Tu carisma","Tu sinceridad","Tus ocurrencias","Tu manera de cantar","Tus llamadas inesperadas","Tus bromas","Tu personalidad","Tu sonrisa",
+"Cómo disfrutas Roblox","Tus momentos dramáticos","Tu forma de hablar","Tu corazón bonito","Tu paciencia","Tus ideas","Tu manera de pensar","Tu energía","Tu sentido del humor","Tu compañía",
+"Porque eres tú","Porque puedo conocerte cada día más","Por nuestras conversaciones","Por nuestros recuerdos","Por nuestra primera mirada","Por aquel primer mensaje","Por nuestro 7 de septiembre","Por nuestras bromas privadas","Por nuestros apodos","Por nuestra historia",
+"Porque me escuchas","Porque me haces sonreír","Porque tienes sueños grandes","Porque eres brillante","Porque eres carismático","Por tus ocurrencias inesperadas","Por tu lado tierno","Por tus detalles","Por los momentos sencillos","Por los días especiales",
+"Por nuestros planes","Por nuestras aventuras","Por nuestra city ideal","Por las veces que jugamos","Por las veces que hablamos","Por los recuerdos que guardo","Por lo que hemos aprendido","Por las oportunidades","Por tu forma de ser","Por tu manera de expresarte",
+"Por cómo eres con tus sueños","Porque quiero verte triunfar","Por tu creatividad","Por tu entusiasmo","Por tus ideas locas","Por tu humor","Por tu voz","Por tus mensajes","Por tu forma de sorprenderme","Por lo que compartimos",
+"Por nuestras metas","Por los lugares que soñamos conocer","Por Nueva York","Por París","Por las fotos que nos faltan","Por las citas que tendremos","Por las Navidades futuras","Por los aniversarios que vienen","Por cada abrazo","Por cada sonrisa",
+"Por tu forma de aprender","Por tu inteligencia","Por tu autenticidad","Por tu valentía","Por tus ganas de crecer","Por tus talentos","Por lo que puedes lograr","Por tu futuro","Por tu esfuerzo","Por tus sueños",
+"Por las pequeñas cosas","Por las grandes conversaciones","Por cada recuerdo bonito","Por las risas inesperadas","Por las palabras bonitas","Por la confianza que construimos","Por lo que hemos superado","Por nuestra conexión","Por todo lo que nos falta vivir","Porque eres especial para mí",
+"Porque haces parte de mi historia","Porque quiero seguir conociéndote","Porque me gusta compartir contigo","Porque eres mi Ryan","Porque nuestra historia es única","Porque me haces feliz","Porque me inspiras cariño","Porque eres importante para mí","Porque eres alguien increíble","Simplemente, porque eres tú 💗"
+];
+function reasonsGame(){
+ modal(`<h2>100 cosas que amo de ti 💗</h2><img src="${photoCouple}" alt="Foto de nosotros"><p>Arma nuestro recuerdo y descubre las 100 razones.</p><button class="action" onclick="showReasons()">Descubrir mis 100 razones</button>`);
+}
+function showReasons(){
+ modal(`<h2>100 razones 💗</h2><div style="text-align:left;line-height:2">${reasons.map((r,i)=>`${i+1}. 💗 ${r}`).join("<br>")}</div>`);
+}
+function dreamsGame(){
+ modal(`<h2>Los sueños que quiero verte cumplir ✨</h2><div id="dream" style="padding:30px;background:#fff;color:#67213c;border-radius:15px;filter:blur(7px);transition:1s">Quiero verte tener tu propia boutique de ropa, construir ese negocio con el que tanto sueñas y llegar a ser millonario. Quiero que algún día mires atrás y puedas decir: «Lo logré».</div><button class="action" onclick="document.getElementById('dream').style.filter='none'">Descubrir tu sueño</button><p>Nunca dejes de soñar en grande, Ryan. 💗</p>`);
+}
+function photoGame(){
+ modal(`<h2>Elige tu foto favorita 📸</h2><p>¿Cuál de estas tres fotos te gusta más?</p><div class="memorygrid">${[1,2,3].map(n=>`<button class="option" onclick="saveChoice('Foto favorita del día 23','Foto ${n}')"><img src="foto-23-${n}.jpg" onerror="this.src='nosotros.jpg'"><br>Elegir foto ${n}</button>`).join("")}</div><p>Esta es tu favorita… pero para mí, las tres tienen algo especial porque en todas estás tú. 🥹</p>`);
+}
+function christmasFinal(){
+ modal(`<div style="padding:10px"><h2>Una última sorpresa…</h2><p>Antes de continuar, cierra los ojos unos segundos y piensa en nosotros. 💗</p><span class="candle">🕯️</span><span class="flame">🔥</span><p>Cuando estés listo, enciende nuestra lucecita.</p><button class="action" onclick="lightCandle()">Encender la vela ✨</button></div>`);
+}
+function lightCandle(){
+ modal(`<h2>Ahora pasa tu dedo por la pantalla…</h2><p>Como si estuvieras limpiando una ventana empañada, descubre lo que hay detrás. ❤️</p><div id="scratch"><div class="memorygrid" style="height:100%">${[1,2,3,4,5,6].map(n=>`<img src="recuerdo-25-${n}.jpg" onerror="this.src='nosotros.jpg'">`).join("")}</div><div id="fog">Pasa tu dedo por aquí para descubrir nuestros recuerdos 💗</div></div><button class="action" onclick="revealAll()">Descubrir todo</button>`);
+ let fog=document.getElementById("fog");
+ let clear=(e)=>{
+  if(e.type==="touchmove")e.preventDefault();
+  const p=e.touches?e.touches[0]:e;
+  const r=fog.getBoundingClientRect();
+  const x=p.clientX-r.left,y=p.clientY-r.top;
+  fog.style.background=`radial-gradient(circle 85px at ${x}px ${y}px, transparent 0 70px, rgba(245,245,245,.91) 95px)`;
+ };
+ fog.addEventListener("mousemove",clear);
+ fog.addEventListener("touchmove",clear,{passive:false});
+}
+function revealAll(){
+ modal(`<div style="font-size:45px">🎄✨❤️✨🎄</div><h2>Nuestra segunda Navidad juntos</h2><div class="memorygrid">${[1,2,3,4,5,6].map(n=>`<img src="recuerdo-25-${n}.jpg" onerror="this.src='nosotros.jpg'">`).join("")}</div><p>Feliz Navidad, Ryan. 💗</p><button class="action" onclick="finalLetter()">Leer mi carta final 💌</button>`);
+}
+function finalLetter(){
+ modal(`<div style="font-size:55px;animation:pulse 1.5s infinite">🎄💗🕯️💗🎄</div><h2>¡Feliz Navidad, mi Ryan!</h2>
+ <p>Hoy quiero desearte una Navidad llena de alegría, tranquilidad, amor y muchísimas razones para sonreír. Espero que esta fecha te recuerde lo especial que eres y lo mucho que mereces cumplir cada uno de tus sueños.
 
-// CERRAR VENTANA AL PULSAR FUERA
-document.getElementById("modal").addEventListener("click",e=>{
- if(e.target.id==="modal")closeModal();
-});
+Esta es nuestra segunda Navidad juntos, y pensar en todo lo que hemos vivido desde que comenzó nuestra historia me llena de emoción. Hemos compartido conversaciones, risas, ocurrencias, momentos bonitos y también experiencias que nos han enseñado a conocernos mejor.
 
-document.addEventListener("keydown",e=>{
- if(e.key==="Escape")closeModal();
-});
+Quiero agradecerte por cada instante, por cada llamada inesperada, por tus bromas, por hacerme reír y por todos esos pequeños detalles que se han convertido en recuerdos importantes para mí.
 
+Deseo que esta Navidad te traiga cosas preciosas, que nunca te falten motivos para seguir adelante y que puedas acercarte cada día más a tus metas. Quiero verte crecer, cumplir tus sueños y sentirte orgulloso de todo lo que eres capaz de lograr.
+
+Ojalá podamos seguir creando recuerdos, tomando fotografías, viajando, jugando, riéndonos y celebrando muchas Navidades más. No sé exactamente qué nos espera en el futuro, pero sí sé que me hace ilusión seguir compartiendo momentos contigo.
+
+Gracias por formar parte de mi vida y por ser ese chico que, con sus ocurrencias y su manera tan particular de ser, consigue sacarme tantas sonrisas.
+
+Y si pudiera pedir un último regalo esta Navidad, no pediría algo que se pueda envolver, ni algo que se pueda comprar. Pediría seguir compartiendo contigo momentos que algún día podamos recordar con muchísimo cariño.
+
+**Porque el último regalo que yo quiero eres tú.**
+
+Feliz Navidad, mi mofiaaa. Te quiero muchísimo. ❤️🎄</p>
+<div style="font-size:45px">❤️🎁✨🎄✨🎁❤️</div>`);
+ for(let i=0;i<35;i++)heart();
+}
+function heart(){
+ const h=document.createElement("div");h.className="heart";h.textContent=["💗","❤️","✨","❄️","⭐"][Math.floor(Math.random()*5)];
+ h.style.left=Math.random()*100+"vw";h.style.animationDuration=(4+Math.random()*6)+"s";h.style.fontSize=(15+Math.random()*23)+"px";
+ document.body.appendChild(h);setTimeout(()=>h.remove(),10000);
+}
+setInterval(heart,650);
+
+for(let d=1;d<=25;d++){
+ const b=document.createElement("button");b.className="door";
+ b.innerHTML=`<b>${String(d).padStart(2,"0")}</b><span>${d===25?"🕯️":"🎁"}</span><small>${opened.has(d)?"Abierto":"Abrir sorpresa"}</small>`;
+ b.onclick=()=>openDay(d);document.getElementById("grid").appendChild(b);
+}
+update();
 </script>
-
 </body>
 </html>
